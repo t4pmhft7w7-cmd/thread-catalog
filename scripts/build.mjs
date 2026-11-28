@@ -63,5 +63,5 @@ fs.mkdirSync(OUT, { recursive: true });
 let total = 0;
 for (const [cat, rows] of Object.entries(shards)) { fs.writeFileSync(`${OUT}/${cat}.json`, JSON.stringify(rows)); total += rows.length;
   console.log(`shard ${cat}: ${rows.length} items, ${(fs.statSync(`${OUT}/${cat}.json`).size / 1e6).toFixed(2)} MB`); }
-fs.writeFileSync(`${OUT}/meta.json`, JSON.stringify({ updated: new Date().toISOString(), total, cats: Object.fromEntries(Object.entries(shards).map(([c, r]) => [c, r.length])), brands: report }, null, 1));
+fs.writeFileSync(`${OUT}/meta.json`, JSON.stringify({ updated: new Date().toISOString(), total, maxp: Math.max(...Object.values(shards).flat().map(r => r.p || 0)), cats: Object.fromEntries(Object.entries(shards).map(([c, r]) => [c, r.length])), brands: report }, null, 1));
 console.log("TOTAL", total);

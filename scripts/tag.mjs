@@ -17,6 +17,8 @@ export function tag(row, text, brandHints) {
   const sc = {}; for (const h of (brandHints || "").split(" ").filter(Boolean)) sc[h] = 1;
   for (const [k, rx] of STY) { const n = count(rx, text); if (n) sc[k] = (sc[k] || 0) + n * 1.5; }
   const st = Object.entries(sc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
+  const tl = T.age.timeless; let hiF = hi;
+  if (tl && st.some(k => tl.styles.includes(k))) hiF = Math.max(hi, tl.hi);
   const tr = TRD.filter(([, rx]) => rx.test(text)).map(([k]) => k);
-  return { a: `${lo}-${hi}`, st: st.join(" ") || "classic", tr: tr.join(" ") };
+  return { a: `${lo}-${hiF}`, st: st.join(" ") || "classic", tr: tr.join(" ") };
 }

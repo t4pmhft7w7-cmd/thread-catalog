@@ -193,8 +193,16 @@
   ],
   "clamp": [
    16,
-   75
-  ]
+   90
+  ],
+  "timeless": {
+   "styles": [
+    "classic",
+    "minimal"
+   ],
+   "hi": 90,
+   "note": "Timeless pieces stay relevant at any older age, so their upper bound opens to 90."
+  }
  },
  "styles": {
   "minimal": "essential|basic|cashmere|merino|clean|minimal|crewneck|tailored|wide[- ]leg|trouser|tank|slip",
