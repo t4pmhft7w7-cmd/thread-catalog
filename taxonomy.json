@@ -12,10 +12,6 @@
     25,
     50
    ],
-   "Bombas": [
-    18,
-    70
-   ],
    "Gymshark": [
     16,
     32
@@ -164,10 +160,6 @@
     18,
     32
    ],
-   "House of CB": [
-    20,
-    35
-   ],
    "Rouje": [
     24,
     42
@@ -176,17 +168,9 @@
     22,
     40
    ],
-   "Réalisation Par": [
-    22,
-    38
-   ],
    "Spell": [
     24,
     45
-   ],
-   "Tuckernuck": [
-    25,
-    55
    ],
    "Agolde": [
     20,
@@ -260,10 +244,6 @@
     22,
     45
    ],
-   "Pact": [
-    25,
-    70
-   ],
    "Summersalt": [
     28,
     60
@@ -276,19 +256,11 @@
     16,
     26
    ],
-   "Hello Molly": [
-    16,
-    28
-   ],
    "Unbound Merino": [
     25,
     60
    ],
    "Ten Thousand": [
-    22,
-    45
-   ],
-   "Bylt Basics": [
     22,
     45
    ],
@@ -304,17 +276,9 @@
     16,
     35
    ],
-   "Palace": [
-    16,
-    32
-   ],
    "Billionaire Boys Club": [
     16,
     32
-   ],
-   "Rhude": [
-    18,
-    35
    ],
    "John Elliott": [
     22,
@@ -336,21 +300,9 @@
     22,
     50
    ],
-   "Mizzen+Main": [
-    28,
-    60
-   ],
    "Public Rec": [
     25,
     55
-   ],
-   "Western Rise": [
-    25,
-    55
-   ],
-   "Olivers": [
-    25,
-    50
    ],
    "Ministry of Supply": [
     28,
@@ -384,14 +336,6 @@
     30,
     80
    ],
-   "Atoms": [
-    22,
-    45
-   ],
-   "Baggu": [
-    20,
-    45
-   ],
    "Cuyana": [
     28,
     60
@@ -423,6 +367,326 @@
    "Hatley": [
     35,
     75
+   ],
+   "Beginning Boutique": [
+    18,
+    30
+   ],
+   "Tiger Mist": [
+    18,
+    30
+   ],
+   "Dissh": [
+    22,
+    40
+   ],
+   "Bec + Bridge": [
+    22,
+    40
+   ],
+   "Sir the Label": [
+    25,
+    45
+   ],
+   "Aje": [
+    25,
+    45
+   ],
+   "Posse": [
+    22,
+    40
+   ],
+   "St. Agni": [
+    25,
+    45
+   ],
+   "Arnhem": [
+    22,
+    40
+   ],
+   "Auguste the Label": [
+    20,
+    40
+   ],
+   "Charlie Holiday": [
+    18,
+    32
+   ],
+   "Stine Goya": [
+    25,
+    45
+   ],
+   "Lucy & Yak": [
+    18,
+    45
+   ],
+   "Sister Jane": [
+    20,
+    40
+   ],
+   "Ghost London": [
+    25,
+    55
+   ],
+   "Never Fully Dressed": [
+    22,
+    45
+   ],
+   "Kitri": [
+    25,
+    45
+   ],
+   "Good American": [
+    20,
+    40
+   ],
+   "Meshki": [
+    18,
+    30
+   ],
+   "Fashion Nova": [
+    16,
+    30
+   ],
+   "Pretty Lavish": [
+    20,
+    38
+   ],
+   "NIC+ZOE": [
+    35,
+    70
+   ],
+   "Toad&Co": [
+    28,
+    65
+   ],
+   "Velvet by Graham & Spencer": [
+    28,
+    60
+   ],
+   "Lilly Pulitzer": [
+    25,
+    70
+   ],
+   "Peter Millar": [
+    35,
+    75
+   ],
+   "Alex Mill": [
+    25,
+    50
+   ],
+   "Jungmaven": [
+    22,
+    50
+   ],
+   "Drake's": [
+    28,
+    60
+   ],
+   "Bode": [
+    24,
+    45
+   ],
+   "Wythe": [
+    25,
+    50
+   ],
+   "Corridor": [
+    25,
+    50
+   ],
+   "Knickerbocker": [
+    22,
+    45
+   ],
+   "Oliver Spencer": [
+    28,
+    55
+   ],
+   "Folk": [
+    25,
+    50
+   ],
+   "Universal Works": [
+    25,
+    55
+   ],
+   "YMC": [
+    22,
+    45
+   ],
+   "Iron & Resin": [
+    22,
+    50
+   ],
+   "Outlier": [
+    25,
+    50
+   ],
+   "Birddogs": [
+    22,
+    45
+   ],
+   "Psycho Bunny": [
+    22,
+    50
+   ],
+   "Brixton": [
+    18,
+    40
+   ],
+   "Obey": [
+    16,
+    35
+   ],
+   "HUF": [
+    16,
+    32
+   ],
+   "Diamond Supply Co.": [
+    16,
+    30
+   ],
+   "RIPNDIP": [
+    16,
+    28
+   ],
+   "Primitive": [
+    16,
+    30
+   ],
+   "Aries": [
+    18,
+    35
+   ],
+   "Pleasures": [
+    18,
+    32
+   ],
+   "Alphalete": [
+    18,
+    32
+   ],
+   "Buffbunny": [
+    18,
+    32
+   ],
+   "NVGTN": [
+    18,
+    32
+   ],
+   "Oner Active": [
+    18,
+    32
+   ],
+   "Beyond Yoga": [
+    22,
+    50
+   ],
+   "Splits59": [
+    22,
+    45
+   ],
+   "Varley": [
+    22,
+    45
+   ],
+   "Alala": [
+    25,
+    45
+   ],
+   "P.E Nation": [
+    20,
+    40
+   ],
+   "Tracksmith": [
+    25,
+    55
+   ],
+   "Bandit Running": [
+    22,
+    40
+   ],
+   "District Vision": [
+    25,
+    45
+   ],
+   "Ciele": [
+    22,
+    50
+   ],
+   "rabbit": [
+    22,
+    55
+   ],
+   "Janji": [
+    22,
+    50
+   ],
+   "Oiselle": [
+    25,
+    55
+   ],
+   "Rothy's": [
+    25,
+    60
+   ],
+   "Birdies": [
+    25,
+    60
+   ],
+   "Sarah Flint": [
+    28,
+    60
+   ],
+   "Margaux": [
+    25,
+    55
+   ],
+   "Loeffler Randall": [
+    25,
+    50
+   ],
+   "Dolce Vita": [
+    20,
+    40
+   ],
+   "Larroudé": [
+    25,
+    45
+   ],
+   "Greats": [
+    22,
+    45
+   ],
+   "Taft": [
+    22,
+    45
+   ],
+   "Tecovas": [
+    25,
+    65
+   ],
+   "Lack of Color": [
+    20,
+    45
+   ],
+   "Herschel": [
+    16,
+    40
+   ],
+   "Bellroy": [
+    22,
+    55
+   ],
+   "Stance": [
+    16,
+    45
+   ],
+   "Jeffrey Campbell": [
+    18,
+    35
    ]
   },
   "default": [

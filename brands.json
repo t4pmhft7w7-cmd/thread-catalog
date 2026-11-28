@@ -12,12 +12,6 @@
 "minimal classic"
 ],
 [
-"Bombas",
-"bombas.com",
-"u",
-"athleisure"
-],
-[
 "Gymshark",
 "gymshark.com",
 "u",
@@ -240,12 +234,6 @@
 "romantic edgy"
 ],
 [
-"House of CB",
-"houseofcb.com",
-"w",
-"romantic"
-],
-[
 "Rouje",
 "rouje.com",
 "w",
@@ -258,22 +246,10 @@
 "romantic"
 ],
 [
-"Réalisation Par",
-"realisationpar.com",
-"w",
-"romantic"
-],
-[
 "Spell",
 "spell.co",
 "w",
 "romantic"
-],
-[
-"Tuckernuck",
-"tuckernuck.com",
-"w",
-"preppy classic"
 ],
 [
 "Agolde",
@@ -384,12 +360,6 @@
 "romantic"
 ],
 [
-"Pact",
-"wearpact.com",
-"u",
-"minimal"
-],
-[
 "Summersalt",
 "summersalt.com",
 "w",
@@ -408,12 +378,6 @@
 "street romantic"
 ],
 [
-"Hello Molly",
-"hellomolly.com",
-"w",
-"romantic street"
-],
-[
 "Unbound Merino",
 "unboundmerino.com",
 "u",
@@ -424,12 +388,6 @@
 "tenthousand.cc",
 "m",
 "athleisure"
-],
-[
-"Bylt Basics",
-"byltbasics.com",
-"m",
-"minimal athleisure"
 ],
 [
 "Cuts Clothing",
@@ -450,20 +408,8 @@
 "street"
 ],
 [
-"Palace",
-"palaceskateboards.com",
-"u",
-"street"
-],
-[
 "Billionaire Boys Club",
 "bbcicecream.com",
-"u",
-"street"
-],
-[
-"Rhude",
-"rhude.com",
 "u",
 "street"
 ],
@@ -498,28 +444,10 @@
 "outdoor"
 ],
 [
-"Mizzen+Main",
-"mizzenandmain.com",
-"m",
-"classic"
-],
-[
 "Public Rec",
 "publicrec.com",
 "m",
 "athleisure classic"
-],
-[
-"Western Rise",
-"westernrise.com",
-"m",
-"outdoor classic"
-],
-[
-"Olivers",
-"oliversapparel.com",
-"m",
-"athleisure"
 ],
 [
 "Ministry of Supply",
@@ -570,18 +498,6 @@
 "athleisure"
 ],
 [
-"Atoms",
-"atoms.com",
-"u",
-"minimal"
-],
-[
-"Baggu",
-"baggu.com",
-"u",
-"street minimal"
-],
-[
 "Cuyana",
 "cuyana.com",
 "w",
@@ -628,5 +544,485 @@
 "hatley.com",
 "w",
 "classic"
+],
+[
+"Beginning Boutique",
+"beginningboutique.com",
+"w",
+"street romantic"
+],
+[
+"Tiger Mist",
+"tigermist.com.au",
+"w",
+"street edgy"
+],
+[
+"Dissh",
+"dissh.com.au",
+"w",
+"minimal classic"
+],
+[
+"Bec + Bridge",
+"becandbridge.com.au",
+"w",
+"romantic minimal"
+],
+[
+"Sir the Label",
+"sirthelabel.com",
+"w",
+"romantic minimal"
+],
+[
+"Aje",
+"ajeworld.com.au",
+"w",
+"romantic"
+],
+[
+"Posse",
+"posse.com.au",
+"w",
+"minimal romantic"
+],
+[
+"St. Agni",
+"stagni.com",
+"w",
+"minimal"
+],
+[
+"Arnhem",
+"arnhemclothing.com",
+"w",
+"romantic"
+],
+[
+"Auguste the Label",
+"augustethelabel.com",
+"w",
+"romantic"
+],
+[
+"Charlie Holiday",
+"charlieholiday.com",
+"w",
+"street"
+],
+[
+"Stine Goya",
+"stinegoya.com",
+"w",
+"romantic"
+],
+[
+"Lucy & Yak",
+"lucyandyak.com",
+"u",
+"street romantic"
+],
+[
+"Sister Jane",
+"sisterjane.com",
+"w",
+"romantic"
+],
+[
+"Ghost London",
+"ghost.co.uk",
+"w",
+"romantic classic"
+],
+[
+"Never Fully Dressed",
+"neverfullydressed.co.uk",
+"w",
+"romantic"
+],
+[
+"Kitri",
+"kitristudio.com",
+"w",
+"romantic classic"
+],
+[
+"Good American",
+"goodamerican.com",
+"w",
+"street classic"
+],
+[
+"Meshki",
+"meshki.us",
+"w",
+"edgy romantic"
+],
+[
+"Fashion Nova",
+"fashionnova.com",
+"w",
+"street edgy"
+],
+[
+"Pretty Lavish",
+"prettylavish.co.uk",
+"w",
+"romantic"
+],
+[
+"NIC+ZOE",
+"nicandzoe.com",
+"w",
+"classic"
+],
+[
+"Toad&Co",
+"toadandco.com",
+"u",
+"outdoor classic"
+],
+[
+"Velvet by Graham & Spencer",
+"velvet-tees.com",
+"w",
+"minimal classic"
+],
+[
+"Lilly Pulitzer",
+"lillypulitzer.com",
+"w",
+"preppy romantic"
+],
+[
+"Peter Millar",
+"petermillar.com",
+"m",
+"classic preppy"
+],
+[
+"Alex Mill",
+"alexmill.com",
+"u",
+"classic minimal"
+],
+[
+"Jungmaven",
+"jungmaven.com",
+"u",
+"minimal outdoor"
+],
+[
+"Drake's",
+"drakes.com",
+"m",
+"classic preppy"
+],
+[
+"Bode",
+"bode.com",
+"u",
+"romantic classic"
+],
+[
+"Wythe",
+"wythenewyork.com",
+"m",
+"classic outdoor"
+],
+[
+"Corridor",
+"corridornyc.com",
+"m",
+"classic"
+],
+[
+"Knickerbocker",
+"knickerbocker.nyc",
+"m",
+"classic street"
+],
+[
+"Oliver Spencer",
+"oliverspencer.co.uk",
+"m",
+"classic"
+],
+[
+"Folk",
+"folkclothing.com",
+"m",
+"minimal classic"
+],
+[
+"Universal Works",
+"universalworks.co.uk",
+"m",
+"classic outdoor"
+],
+[
+"YMC",
+"youmustcreate.com",
+"u",
+"minimal street"
+],
+[
+"Iron & Resin",
+"ironandresin.com",
+"m",
+"outdoor edgy"
+],
+[
+"Outlier",
+"outlier.nyc",
+"u",
+"minimal athleisure"
+],
+[
+"Birddogs",
+"birddogs.com",
+"m",
+"athleisure"
+],
+[
+"Psycho Bunny",
+"psychobunny.com",
+"m",
+"preppy classic"
+],
+[
+"Brixton",
+"brixton.com",
+"u",
+"street outdoor"
+],
+[
+"Obey",
+"obeyclothing.com",
+"u",
+"street"
+],
+[
+"HUF",
+"hufworldwide.com",
+"u",
+"street"
+],
+[
+"Diamond Supply Co.",
+"diamondsupplyco.com",
+"u",
+"street"
+],
+[
+"RIPNDIP",
+"ripndipclothing.com",
+"u",
+"street"
+],
+[
+"Primitive",
+"primitiveskate.com",
+"u",
+"street"
+],
+[
+"Aries",
+"ariesarise.com",
+"u",
+"street edgy"
+],
+[
+"Pleasures",
+"pleasuresnow.com",
+"u",
+"street edgy"
+],
+[
+"Alphalete",
+"alphaleteathletics.com",
+"u",
+"athleisure"
+],
+[
+"Buffbunny",
+"buffbunny.com",
+"w",
+"athleisure"
+],
+[
+"NVGTN",
+"nvgtn.com",
+"w",
+"athleisure"
+],
+[
+"Oner Active",
+"oneractive.com",
+"w",
+"athleisure"
+],
+[
+"Beyond Yoga",
+"beyondyoga.com",
+"w",
+"athleisure"
+],
+[
+"Splits59",
+"splits59.com",
+"w",
+"athleisure"
+],
+[
+"Varley",
+"varley.com",
+"w",
+"athleisure"
+],
+[
+"Alala",
+"alalastyle.com",
+"w",
+"athleisure"
+],
+[
+"P.E Nation",
+"penation.com",
+"w",
+"athleisure street"
+],
+[
+"Tracksmith",
+"tracksmith.com",
+"u",
+"athleisure preppy"
+],
+[
+"Bandit Running",
+"banditrunning.com",
+"u",
+"athleisure street"
+],
+[
+"District Vision",
+"districtvision.com",
+"u",
+"athleisure"
+],
+[
+"Ciele",
+"cieleathletics.com",
+"u",
+"athleisure"
+],
+[
+"rabbit",
+"runinrabbit.com",
+"u",
+"athleisure"
+],
+[
+"Janji",
+"janji.com",
+"u",
+"athleisure outdoor"
+],
+[
+"Oiselle",
+"oiselle.com",
+"w",
+"athleisure"
+],
+[
+"Rothy's",
+"rothys.com",
+"u",
+"minimal classic"
+],
+[
+"Birdies",
+"birdies.com",
+"w",
+"classic"
+],
+[
+"Sarah Flint",
+"sarahflint.com",
+"w",
+"classic"
+],
+[
+"Margaux",
+"margauxny.com",
+"w",
+"classic"
+],
+[
+"Loeffler Randall",
+"loefflerrandall.com",
+"w",
+"romantic classic"
+],
+[
+"Dolce Vita",
+"dolcevita.com",
+"w",
+"street classic"
+],
+[
+"Larroudé",
+"larroude.com",
+"w",
+"romantic"
+],
+[
+"Greats",
+"greats.com",
+"u",
+"minimal street"
+],
+[
+"Taft",
+"taftclothing.com",
+"m",
+"classic"
+],
+[
+"Tecovas",
+"tecovas.com",
+"u",
+"classic outdoor"
+],
+[
+"Lack of Color",
+"lackofcolor.com",
+"u",
+"classic"
+],
+[
+"Herschel",
+"herschel.com",
+"u",
+"street outdoor"
+],
+[
+"Bellroy",
+"bellroy.com",
+"u",
+"minimal"
+],
+[
+"Stance",
+"stance.com",
+"u",
+"street athleisure"
+],
+[
+"Jeffrey Campbell",
+"jeffreycampbellshoes.com",
+"w",
+"edgy street"
 ]
 ]
