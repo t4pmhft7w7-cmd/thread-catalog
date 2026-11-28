@@ -457,15 +457,15 @@
   ],
   "clamp": [
    16,
-   90
+   100
   ],
   "timeless": {
    "styles": [
     "classic",
     "minimal"
    ],
-   "hi": 90,
-   "note": "Timeless pieces stay relevant at any older age, so their upper bound opens to 90."
+   "hi": 100,
+   "note": "Timeless pieces stay relevant at any older age, so their upper bound opens to 100."
   }
  },
  "styles": {
