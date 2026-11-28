@@ -8,10 +8,20 @@ const UA = "ThreadCatalogBot/1.0 (+https://janijesenovec.com; once-daily product
 const MAX_PAGES = 16, sleep = ms => new Promise(r => setTimeout(r, ms));
 const NOT_APPAREL = /gift ?card|gift certificate|e-?gift|candle|mug|towel|bedding|sheet set|pillow|blanket|sticker|book\b|poster|insurance|shipping|donation|sample|swatch|fragrance|perfume|lotion|soap|skincare|candles?|home|decor|dog|pet|kids?\b|baby|toddler|boys?\b|girls?\b/i;
 const CAT = [[/over[- ]the[- ]knee|thigh[- ]high/,"shoes"],[/sneaker|trainer|running shoe/,"shoes"],[/puffer|parka|down jacket|blazer|sport coat|coat|trench|jacket|shacket|(puffer|fleece|down|quilted|sherpa) vest|gilet|anorak|windbreaker/,"outer"],
- [/dress|gown|jumpsuit|romper/,"dress"],[/skirt|skort/,"bottom"],[/jean|pant|trouser|chino|jogger|legging|cargo|shorts|\bshort\b(?!\s*-?sleeve)|sweatpant/,"bottom"],[/fleece/,"outer"],
+ [/\bdress(es)?\b(?!\s*(shirt|pant|trouser|shoe|boot|sock|belt|coat))|gown|jumpsuit|romper/,"dress"],[/skirt|skort/,"bottom"],[/jean|pant|trouser|chino|jogger|legging|cargo|shorts|\bshort\b(?!\s*-?sleeve)|sweatpant/,"bottom"],[/fleece/,"outer"],
  [/boot|clog|mule|flat\b|loafer|heel|pump|sandal|slide|shoe|slipper/,"shoes"],[/tights|sock|beanie|\bhat\b|\bcap\b|scarf|glove|belt|\bbag\b|tote|purse|crossbody|clutch|backpack|wallet|sunglass/,"acc"],
  [/hoodie|sweatshirt|half[- ]zip|quarter[- ]zip|t-shirt|\btee\b|sweater|cardigan|knit|pullover|turtleneck|crewneck|shirt|blouse|polo|tank|\bvest\b|cami|bodysuit|\btop\b|henley|bra\b|bralette/,"top"]];
-const gender = (s, d) => /\bwom[ae]n'?s?\b|ladies|female/.test(s) ? "w" : /\bmen'?s?\b|\bmale\b/.test(s) ? "m" : d;
+// Gender: store tags/type/handle first (tags are often run together, e.g. "24wintersalewomens", "w-apparel-size"),
+// then garments that are almost always women's, then the brand's default.
+const WOMEN_ONLY = /bikini|bralette|\bbra\b|thigh[- ]high|over[- ]the[- ]knee|stiletto|kitten heel|slingback|mary jane|camisole|\bcami\b|\bskirt|\bskort|\bdress(es)?\b(?!\s*(shirt|pant|trouser|shoe|boot|sock|belt|coat))|bodysuit|corset|bustier|halter|tights|\bheels?\b|\bpumps?\b|maternity/;
+function gender(hay, tags, handle, d) {
+  const side = txt => { const w = /wom[ae]n|ladies|female|\bw-apparel|\bher\b/.test(txt);
+    const m = /men'?s?\b|\bmen|\bmale\b|\bm-apparel|\bhis\b/.test(txt.replace(/wom[ae]n'?s?|female/g, " "));
+    return w && !m ? "w" : m && !w ? "m" : ""; };
+  if (WOMEN_ONLY.test(hay)) return "w";                       // garment itself
+  return side(hay + " " + handle) || side(tags.toLowerCase()) || d;   // title/type/URL, then store tags, then brand
+}
+
 const shards = {}, report = [];
 for (const [name, domain, gdef, hints] of brands) {
   let n = 0, pages = 0, status = "ok", seen = 0;
@@ -37,7 +47,7 @@ for (const [name, domain, gdef, hints] of brands) {
         const colors = colorOpt ? colorOpt.values.slice(0, 6).join(" ").toLowerCase() : "";
         const kw = [type, colors, tags.filter(t => t.length < 24 && !/[:_]/.test(t)).slice(0, 8).join(" ")].join(" ").replace(/\s+/g, " ").trim().slice(0, 160);
         (shards[cat] ||= []).push({ t: x.title.slice(0, 120), b: name, p: Math.round(price), s: cmp > price ? 1 : 0,
-          u: `https://${host}/products/${x.handle}`, i: img + (img.includes("?") ? "&" : "?") + "width=480", g: gender(hay + " " + tags.join(" "), gdef), k: kw });
+          u: `https://${host}/products/${x.handle}`, i: img + (img.includes("?") ? "&" : "?") + "width=480", g: gender(hay, tags.join(" "), x.handle, gdef), k: kw });
         Object.assign(shards[cat].at(-1), tag(shards[cat].at(-1), hay + " " + kw, hints));
         n++;
       }
