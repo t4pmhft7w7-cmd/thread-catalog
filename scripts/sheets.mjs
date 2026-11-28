@@ -11,8 +11,10 @@ const pick = []; for (const list of Object.values(byBrand)) { list.sort(() => Ma
 const got = [];
 for (const r of pick) {
   const n = got.length + 1, file = `${tmp}/${String(n).padStart(3, "0")}.jpg`;
-  try { const res = await fetch(r.i.replace(/width=\d+/, "width=200")); if (!res.ok) continue;
-    fs.writeFileSync(file, Buffer.from(await res.arrayBuffer())); got.push({ n, t: r.t, b: r.b, p: r.p, g: r.g, cat: r.cat, k: r.k, a: r.a, st: r.st }); } catch (e) {}
+  try { const res = await fetch(r.i.replace(/width=\d+/, "width=320")); if (!res.ok) continue;
+    const buf = Buffer.from(await res.arrayBuffer()); fs.writeFileSync(file, buf);
+    fs.mkdirSync(`${dir}/t`, { recursive: true }); fs.writeFileSync(`${dir}/t/${String(n).padStart(3, "0")}.jpg`, buf);
+    got.push({ ...r, n, i: `review/t/${String(n).padStart(3, "0")}.jpg` }); } catch (e) {}
 }
 const files = fs.readdirSync(tmp).sort();
 for (let s = 0; s * 48 < files.length; s++) {

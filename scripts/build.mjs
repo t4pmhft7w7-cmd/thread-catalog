@@ -1,18 +1,19 @@
 // Builds the Thread catalog from brands' public Shopify product lists (/products.json).
 // Polite: one request at a time, ~1.2 s apart, identifies itself, skips brands that refuse.
 import fs from "node:fs";
+import { tag, EXCLUDE } from "./tag.mjs";
 const OUT = process.argv[2] || "out";
 const brands = JSON.parse(fs.readFileSync(new URL("../brands.json", import.meta.url)));
 const UA = "ThreadCatalogBot/1.0 (+https://janijesenovec.com; once-daily product index)";
 const MAX_PAGES = 16, sleep = ms => new Promise(r => setTimeout(r, ms));
 const NOT_APPAREL = /gift ?card|gift certificate|e-?gift|candle|mug|towel|bedding|sheet set|pillow|blanket|sticker|book\b|poster|insurance|shipping|donation|sample|swatch|fragrance|perfume|lotion|soap|skincare|candles?|home|decor|dog|pet|kids?\b|baby|toddler|boys?\b|girls?\b/i;
-const CAT = [[/over[- ]the[- ]knee|thigh[- ]high/,"shoes"],[/sneaker|trainer|running shoe/,"shoes"],[/puffer|parka|down jacket|blazer|sport coat|coat|trench|jacket|fleece|shacket|\bvest\b|gilet|anorak|windbreaker/,"outer"],
- [/dress|gown|jumpsuit|romper/,"dress"],[/skirt|skort/,"bottom"],[/jean|pant|trouser|chino|jogger|legging|cargo|shorts|sweatpant/,"bottom"],
+const CAT = [[/over[- ]the[- ]knee|thigh[- ]high/,"shoes"],[/sneaker|trainer|running shoe/,"shoes"],[/puffer|parka|down jacket|blazer|sport coat|coat|trench|jacket|shacket|(puffer|fleece|down|quilted|sherpa) vest|gilet|anorak|windbreaker/,"outer"],
+ [/dress|gown|jumpsuit|romper/,"dress"],[/skirt|skort/,"bottom"],[/jean|pant|trouser|chino|jogger|legging|cargo|shorts|\bshort\b(?!\s*-?sleeve)|sweatpant/,"bottom"],[/fleece/,"outer"],
  [/boot|clog|mule|flat\b|loafer|heel|pump|sandal|slide|shoe|slipper/,"shoes"],[/tights|sock|beanie|\bhat\b|\bcap\b|scarf|glove|belt|\bbag\b|tote|purse|crossbody|clutch|backpack|wallet|sunglass/,"acc"],
- [/hoodie|sweatshirt|half[- ]zip|quarter[- ]zip|t-shirt|\btee\b|sweater|cardigan|knit|pullover|turtleneck|crewneck|shirt|blouse|polo|tank|cami|bodysuit|\btop\b|henley|bra\b|bralette/,"top"]];
+ [/hoodie|sweatshirt|half[- ]zip|quarter[- ]zip|t-shirt|\btee\b|sweater|cardigan|knit|pullover|turtleneck|crewneck|shirt|blouse|polo|tank|\bvest\b|cami|bodysuit|\btop\b|henley|bra\b|bralette/,"top"]];
 const gender = (s, d) => /\bwom[ae]n'?s?\b|ladies|female/.test(s) ? "w" : /\bmen'?s?\b|\bmale\b/.test(s) ? "m" : d;
 const shards = {}, report = [];
-for (const [name, domain, gdef] of brands) {
+for (const [name, domain, gdef, hints] of brands) {
   let n = 0, pages = 0, status = "ok", seen = 0;
   try {
     for (let p = 1; p <= MAX_PAGES; p++) {
@@ -27,7 +28,7 @@ for (const [name, domain, gdef] of brands) {
         if (!vs.length) continue;
         const type = (x.product_type || "").toLowerCase(), tags = (Array.isArray(x.tags) ? x.tags : String(x.tags || "").split(",")).map(t => t.trim().toLowerCase());
         const hay = (x.title + " " + type).toLowerCase();
-        if (NOT_APPAREL.test(hay)) continue;
+        if (NOT_APPAREL.test(hay) || EXCLUDE.test(hay + " " + tags.join(" "))) continue;
         const cat = (CAT.find(([re]) => re.test(hay)) || [])[1]; if (!cat) continue;
         const img = x.images && x.images[0] && x.images[0].src; if (!img) continue;
         const price = Math.min(...vs.map(v => parseFloat(v.price)).filter(v => !isNaN(v)));
@@ -37,6 +38,7 @@ for (const [name, domain, gdef] of brands) {
         const kw = [type, colors, tags.filter(t => t.length < 24 && !/[:_]/.test(t)).slice(0, 8).join(" ")].join(" ").replace(/\s+/g, " ").trim().slice(0, 160);
         (shards[cat] ||= []).push({ t: x.title.slice(0, 120), b: name, p: Math.round(price), s: cmp > price ? 1 : 0,
           u: `https://${host}/products/${x.handle}`, i: img + (img.includes("?") ? "&" : "?") + "width=480", g: gender(hay + " " + tags.join(" "), gdef), k: kw });
+        Object.assign(shards[cat].at(-1), tag(shards[cat].at(-1), hay + " " + kw, hints));
         n++;
       }
       if (ps.length < 250) break;

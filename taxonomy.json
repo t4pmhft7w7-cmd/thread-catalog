@@ -1,0 +1,220 @@
+{
+ "version": "2026-11-28",
+ "notes": "Rules for tagging every catalog item with an age range, styles and trends. Rebuilt monthly by Claude from the live catalog + review photo sheets (see PLAYBOOK.md). Regexes are matched against lower-case title + product type + store tags.",
+ "exclude": "gift ?card|gift certificate|e-?gift|candle|mug|towel|bedding|top sheet|fitted sheet|sheet set|duvet|pillow|blanket|quilt|sticker|poster|insurance|shipping|donation|swatch|fragrance|perfume|lotion|soap|skincare|\\bhome\\b|decor|\\bdog\\b|\\bpet\\b|\\bkids?\\b|baby girl|baby boy|toddler|\\btween\\b|\\bboys?\\b|\\bgirls?\\b|mini me|youth|infant",
+ "age": {
+  "brand": {
+   "Taylor Stitch": [
+    25,
+    50
+   ],
+   "True Classic": [
+    25,
+    50
+   ],
+   "Bombas": [
+    18,
+    70
+   ],
+   "Gymshark": [
+    16,
+    32
+   ],
+   "Alo": [
+    20,
+    40
+   ],
+   "The Row": [
+    28,
+    60
+   ],
+   "Represent": [
+    18,
+    32
+   ],
+   "Lazy Oaf": [
+    16,
+    30
+   ],
+   "Jaded London": [
+    16,
+    28
+   ],
+   "French Connection": [
+    25,
+    50
+   ],
+   "Steve Madden": [
+    18,
+    40
+   ],
+   "Kotn": [
+    22,
+    45
+   ],
+   "Naadam": [
+    25,
+    55
+   ],
+   "Jenni Kayne": [
+    30,
+    60
+   ],
+   "Marine Layer": [
+    22,
+    50
+   ],
+   "Outerknown": [
+    25,
+    50
+   ],
+   "Faherty": [
+    28,
+    60
+   ],
+   "Topo Designs": [
+    20,
+    45
+   ],
+   "Cotopaxi": [
+    18,
+    40
+   ],
+   "Mack Weldon": [
+    25,
+    50
+   ],
+   "Girlfriend Collective": [
+    20,
+    40
+   ],
+   "Outdoor Voices": [
+    20,
+    38
+   ],
+   "Dôen": [
+    25,
+    45
+   ],
+   "Christy Dawn": [
+    25,
+    50
+   ],
+   "Hill House Home": [
+    25,
+    45
+   ],
+   "LoveShackFancy": [
+    18,
+    38
+   ],
+   "Selkie": [
+    18,
+    35
+   ],
+   "Chubbies": [
+    21,
+    45
+   ],
+   "Rowing Blazers": [
+    22,
+    45
+   ],
+   "Aimé Leon Dore": [
+    20,
+    38
+   ],
+   "The Frankie Shop": [
+    24,
+    45
+   ],
+   "Sporty & Rich": [
+    20,
+    38
+   ],
+   "Noah": [
+    22,
+    45
+   ],
+   "Kith": [
+    16,
+    35
+   ],
+   "Killstar": [
+    16,
+    35
+   ],
+   "Everlane": [
+    22,
+    50
+   ],
+   "Todd Snyder": [
+    28,
+    55
+   ],
+   "Madhappy": [
+    16,
+    30
+   ],
+   "Pangaia": [
+    18,
+    38
+   ]
+  },
+  "default": [
+   20,
+   45
+  ],
+  "younger": {
+   "shift": -3,
+   "re": "y2k|baby tee|micro|low[- ]rise|cut[- ]?out|corset|bustier|graphic|airbrush|monster|parachute|baggy|cargo|festival|tiktok|oversized|boxy|cropped|\\bcrop\\b|bodycon|halter|mesh|sheer|platform|chunky|butterfly|rhinestone|skull|bat\\b|spider|ruched|tube top|bra top|skort|varsity|bubblegum"
+  },
+  "older": {
+   "shift": 3,
+   "re": "cashmere|merino|\\bsilk\\b|tailored|trouser|wide[- ]leg|linen|trench|overcoat|loafer|kitten heel|slingback|\\bpump\\b|midi|wrap dress|cardigan|classic fit|relaxed fit|oxford|chino|quarter[- ]zip|henley|blazer|sport coat|camel|pleated pant|tunic"
+  },
+  "max_shift": 5,
+  "price": [
+   [
+    0,
+    40,
+    -2
+   ],
+   [
+    300,
+    600,
+    2
+   ],
+   [
+    600,
+    100000,
+    3
+   ]
+  ],
+  "clamp": [
+   16,
+   75
+  ]
+ },
+ "styles": {
+  "minimal": "essential|basic|cashmere|merino|clean|minimal|crewneck|tailored|wide[- ]leg|trouser|tank|slip",
+  "classic": "oxford|trench|tailored|loafer|wool|classic|chino|blazer|cardigan|polo|button[- ]down|denim|straight",
+  "outdoor": "fleece|hiking|waxed|flannel|outdoor|trail|quilted|puffer|anorak|parka|utility|work|corduroy",
+  "street": "cargo|oversized|graphic|sneaker|baggy|hoodie|sweatshirt|jogger|track|varsity|bomber|parachute|boxy|logo",
+  "romantic": "lace|ruffle|floral|satin|\\bbow\\b|velvet|mohair|puff sleeve|smocked|embroider|eyelet|tiered|maxi|midi dress",
+  "edgy": "leather|moto|biker|combat|studded|corset|skull|chain|mesh|black lace|harness|gothic|goth|bat\\b|spider|vinyl|pvc",
+  "athleisure": "legging|jogger|performance|running|training|seamless|sports bra|yoga|gym|active|tech|sweatpant|bike short|tennis|golf|lounge",
+  "preppy": "cable|polo|gingham|cardigan|pleated|loafer|tweed|rugby|stripe|collegiate|varsity|oxford|argyle|blazer|tennis"
+ },
+ "trends": {
+  "texture": "sherpa|shearling|fleece|mohair|teddy|faux fur|boucl|fuzzy|plush|brushed|chenille|terry",
+  "checks": "plaid|tartan|gingham|check|houndstooth",
+  "ladylike": "blazer|skirt suit|tailored|tweed|pencil skirt|kitten heel|slingback",
+  "gothic": "lace|velvet|gothic|corset|black lace",
+  "outerwear": "faux fur|belted coat|trench|statement coat|wrap coat|overcoat|shearling coat",
+  "leather": "leather|suede|faux leather|vegan leather",
+  "color": "chartreuse|burgundy|wine|plum|purple|ochre|mustard|bottle green|emerald|cherry|oxblood|forest green",
+  "hosiery": "tights|hosiery|stocking",
+  "tallboots": "over[- ]the[- ]knee|thigh[- ]high|knee[- ]high boot"
+ }
+}

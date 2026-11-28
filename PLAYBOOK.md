@@ -1,0 +1,27 @@
+# Walk-in catalog: monthly style refresh (run by Claude)
+
+The website has no AI. Every item is tagged at build time by plain rules in `taxonomy.json`
+(age range, styles, trends; see `scripts/tag.mjs`). Once a month, ask Claude to "refresh the Walk-in styles".
+Claude then does this:
+
+1. **Pull today's catalog.** Clone branch `data` of this repo (shards `*.json`, `meta.json`, `review/`).
+2. **Check the brands.** Read `meta.json` → `brands[]`. Drop brands that failed for a month, try new Shopify
+   brands that fit (test: `https://<store>/products.json` returns JSON). Edit `brands.json`
+   (`[name, domain, default gender w/m/u, style hints]`) and add each new brand's age range to
+   `taxonomy.json → age.brand` (a weak prior; keywords and photos refine it).
+3. **Mine keywords.** Count words in titles + store tags (`k`) by brand and category. Look for new silhouettes,
+   fabrics and trend words; add them to `age.younger` / `age.older` / `styles` / `trends`, and anything that is
+   not clothing for adults to `exclude`.
+4. **Look at the photos.** Open `review/sheet-*.jpg` (6 random items per brand, numbered; details in
+   `review/review.json`, including the tags each item got). Check that age ranges, styles and categories match
+   what is in the picture. Fix the rules where they don't (e.g. kids' items, home goods, wrong category).
+5. **Refresh trends.** Search the web for the current season's trend reports; update `taxonomy.json → trends`
+   and the trend copy in the app (`TR` and `TQ` in `public/walkin/index.html` of janijesenovec-site).
+6. **Test, then push.** Run the tagger over today's data locally (age-midpoint histogram, spot checks), bump
+   `taxonomy.json → version`, push to `main`. The push rebuilds the catalog with new review sheets; the website
+   picks it up within an hour (Worker cache).
+
+Log of refreshes:
+- 2026-11-28 — first version. 39 brands, ~32.5k items after exclusions. Age = brand prior ± keyword shifts
+  (±3 each, capped ±5) ± price (−2 under $40, +2 $300–600, +3 over $600). Photo review fixed: kids/tween items,
+  bedding, "short sleeve" read as shorts, "fleece short" read as outerwear, women's "vest" tops.
