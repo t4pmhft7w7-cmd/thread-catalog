@@ -4,8 +4,8 @@ import fs from "node:fs"; import { execFileSync } from "node:child_process";
 const OUT = process.argv[2] || "out", PER = +(process.argv[3] || 6), dir = `${OUT}/review`, tmp = "/tmp/thumbs";
 fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(tmp, { recursive: true });
 const rows = [];
-for (const f of fs.readdirSync(OUT)) if (/^[a-z]+\.json$/.test(f) && f !== "meta.json")
-  for (const r of JSON.parse(fs.readFileSync(`${OUT}/${f}`))) rows.push({ ...r, cat: f.slice(0, -5) });
+for (const f of fs.readdirSync(OUT)) if (/^[a-z]+-[wmu]\.json$/.test(f))
+  for (const r of JSON.parse(fs.readFileSync(`${OUT}/${f}`))) rows.push({ ...r, cat: f.split("-")[0] });
 const byBrand = {}; for (const r of rows) (byBrand[r.b] ||= []).push(r);
 const pick = []; for (const list of Object.values(byBrand)) { list.sort(() => Math.random() - .5); pick.push(...list.slice(0, PER)); }
 const got = [];

@@ -5,7 +5,7 @@ import { tag, EXCLUDE } from "./tag.mjs";
 const OUT = process.argv[2] || "out";
 const brands = JSON.parse(fs.readFileSync(new URL("../brands.json", import.meta.url)));
 const UA = "ThreadCatalogBot/1.0 (+https://janijesenovec.com; once-daily product index)";
-const MAX_PAGES = 16, sleep = ms => new Promise(r => setTimeout(r, ms));
+const MAX_PAGES = 40, sleep = ms => new Promise(r => setTimeout(r, ms));
 const NOT_APPAREL = /gift ?card|gift certificate|e-?gift|candle|mug|towel|bedding|sheet set|pillow|blanket|sticker|book\b|poster|insurance|shipping|donation|sample|swatch|fragrance|perfume|lotion|soap|skincare|candles?|home|decor|dog|pet|kids?\b|baby|toddler|boys?\b|girls?\b/i;
 const CAT = [[/over[- ]the[- ]knee|thigh[- ]high/,"shoes"],[/sneaker|trainer|running shoe/,"shoes"],[/puffer|parka|down jacket|blazer|sport coat|coat|trench|jacket|shacket|(puffer|fleece|down|quilted|sherpa) vest|gilet|anorak|windbreaker/,"outer"],
  [/\bdress(es)?\b(?!\s*(shirt|pant|trouser|shoe|boot|sock|belt|coat))|gown|jumpsuit|romper/,"dress"],[/skirt|skort/,"bottom"],[/jean|pant|trouser|chino|jogger|legging|cargo|shorts|\bshort\b(?!\s*-?sleeve)|sweatpant/,"bottom"],[/fleece/,"outer"],
@@ -61,7 +61,10 @@ for (const [name, domain, gdef, hints] of brands) {
 }
 fs.mkdirSync(OUT, { recursive: true });
 let total = 0;
-for (const [cat, rows] of Object.entries(shards)) { fs.writeFileSync(`${OUT}/${cat}.json`, JSON.stringify(rows)); total += rows.length;
-  console.log(`shard ${cat}: ${rows.length} items, ${(fs.statSync(`${OUT}/${cat}.json`).size / 1e6).toFixed(2)} MB`); }
-fs.writeFileSync(`${OUT}/meta.json`, JSON.stringify({ updated: new Date().toISOString(), total, maxp: Math.max(...Object.values(shards).flat().map(r => r.p || 0)), cats: Object.fromEntries(Object.entries(shards).map(([c, r]) => [c, r.length])), brands: report }, null, 1));
+// One file per category and gender (e.g. top-w.json), so a phone only downloads what the shopper can see.
+const files = {};
+for (const [cat, rows] of Object.entries(shards)) for (const r of rows) (files[`${cat}-${r.g}`] ||= []).push(r);
+for (const [name, rows] of Object.entries(files)) { fs.writeFileSync(`${OUT}/${name}.json`, JSON.stringify(rows)); total += rows.length;
+  console.log(`shard ${name}: ${rows.length} items, ${(fs.statSync(`${OUT}/${name}.json`).size / 1e6).toFixed(2)} MB`); }
+fs.writeFileSync(`${OUT}/meta.json`, JSON.stringify({ updated: new Date().toISOString(), total, maxp: Math.max(...Object.values(shards).flat().map(r => r.p || 0)), cats: Object.fromEntries(Object.entries(files).map(([c, r]) => [c, r.length])), brands: report }, null, 1));
 console.log("TOTAL", total);

@@ -7,7 +7,7 @@ permissions: { contents: write }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           total=$(node -p "require('./out/meta.json').total")
-          if [ "$total" -lt 2000 ]; then echo "Only $total items - keeping yesterday's catalog"; exit 1; fi
+          if [ "$total" -lt 20000 ]; then echo "Only $total items - keeping yesterday's catalog"; exit 1; fi
           cd out && git init -q -b data && git add -A
           git -c user.name="Jani Jesenovec" -c user.email="noreply@github.com" commit -qm "Catalog $(date -u +%F): $total items"
           git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
