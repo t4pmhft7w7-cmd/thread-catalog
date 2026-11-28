@@ -5,6 +5,7 @@ const T = JSON.parse(fs.readFileSync(new URL("../taxonomy.json", import.meta.url
 const re = s => new RegExp(s, "i");
 export const EXCLUDE = re(T.exclude);
 const YOUNG = re(T.age.younger.re), OLD = re(T.age.older.re);
+const SEA = ["winter", "fall", "spring", "summer"].map(k => [k[0], re(T.seasons[k])]);
 const STY = Object.entries(T.styles).map(([k, v]) => [k, re(v)]), TRD = Object.entries(T.trends).map(([k, v]) => [k, re(v)]);
 const count = (rx, s) => (s.match(new RegExp(rx.source, "gi")) || []).length;
 export function tag(row, text, brandHints) {
@@ -20,5 +21,6 @@ export function tag(row, text, brandHints) {
   const tl = T.age.timeless; let hiF = hi;
   if (tl && st.some(k => tl.styles.includes(k))) hiF = Math.max(hi, tl.hi);
   const tr = TRD.filter(([, rx]) => rx.test(text)).map(([k]) => k);
-  return { a: `${lo}-${hiF}`, st: st.join(" ") || "classic", tr: tr.join(" ") };
+  const se = SEA.filter(([, rx]) => rx.test(text)).map(([k]) => k).join("");   // e.g. "wf" = winter+fall, "" = all-season
+  return { se, a: `${lo}-${hiF}`, st: st.join(" ") || "classic", tr: tr.join(" ") };
 }
