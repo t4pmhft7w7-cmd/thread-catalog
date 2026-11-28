@@ -1,0 +1,36 @@
+name: daily-catalog
+on:
+  schedule: [{ cron: "23 9 * * *" }]   # once a day, 09:23 UTC
+  workflow_dispatch:
+  push: { branches: [main] }            # also rebuild (with review sheets) whenever the rules change
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/build.mjs out
+      - name: Review sheets (only when the rules change)
+        if: github.event_name == 'push'
+        run: sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true; node scripts/sheets.mjs out 6
+      # Replace the "data" branch with ONE fresh commit (force-push), so the repo never accumulates old catalogs.
+      # Skipped if the run came back suspiciously small, so a bad day never wipes the live catalog.
+      - name: Publish catalog
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          total=$(node -p "require('./out/meta.json').total")
+          if [ "$total" -lt 2000 ]; then echo "Only $total items - keeping yesterday's catalog"; exit 1; fi
+          cd out && git init -q -b data && git add -A
+          git -c user.name="Jani Jesenovec" -c user.email="noreply@github.com" commit -qm "Catalog $(date -u +%F): $total items"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+      # GitHub pauses scheduled jobs after 60 days without commits on the default branch; nudge it every ~50 days.
+      - name: Keep schedule alive
+        run: |
+          last=$(git log -1 --format=%ct); now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 50 ]; then
+            git -c user.name="Jani Jesenovec" -c user.email="noreply@github.com" commit --allow-empty -qm "Keep daily schedule active"
+            git push -q origin HEAD
+          fi

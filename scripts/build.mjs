@@ -1,0 +1,55 @@
+// Builds the Thread catalog from brands' public Shopify product lists (/products.json).
+// Polite: one request at a time, ~1.2 s apart, identifies itself, skips brands that refuse.
+import fs from "node:fs";
+const OUT = process.argv[2] || "out";
+const brands = JSON.parse(fs.readFileSync(new URL("../brands.json", import.meta.url)));
+const UA = "ThreadCatalogBot/1.0 (+https://janijesenovec.com; once-daily product index)";
+const MAX_PAGES = 16, sleep = ms => new Promise(r => setTimeout(r, ms));
+const NOT_APPAREL = /gift ?card|gift certificate|e-?gift|candle|mug|towel|bedding|sheet set|pillow|blanket|sticker|book\b|poster|insurance|shipping|donation|sample|swatch|fragrance|perfume|lotion|soap|skincare|candles?|home|decor|dog|pet|kids?\b|baby|toddler|boys?\b|girls?\b/i;
+const CAT = [[/over[- ]the[- ]knee|thigh[- ]high/,"shoes"],[/sneaker|trainer|running shoe/,"shoes"],[/puffer|parka|down jacket|blazer|sport coat|coat|trench|jacket|fleece|shacket|\bvest\b|gilet|anorak|windbreaker/,"outer"],
+ [/dress|gown|jumpsuit|romper/,"dress"],[/skirt|skort/,"bottom"],[/jean|pant|trouser|chino|jogger|legging|cargo|shorts|sweatpant/,"bottom"],
+ [/boot|clog|mule|flat\b|loafer|heel|pump|sandal|slide|shoe|slipper/,"shoes"],[/tights|sock|beanie|\bhat\b|\bcap\b|scarf|glove|belt|\bbag\b|tote|purse|crossbody|clutch|backpack|wallet|sunglass/,"acc"],
+ [/hoodie|sweatshirt|half[- ]zip|quarter[- ]zip|t-shirt|\btee\b|sweater|cardigan|knit|pullover|turtleneck|crewneck|shirt|blouse|polo|tank|cami|bodysuit|\btop\b|henley|bra\b|bralette/,"top"]];
+const gender = (s, d) => /\bwom[ae]n'?s?\b|ladies|female/.test(s) ? "w" : /\bmen'?s?\b|\bmale\b/.test(s) ? "m" : d;
+const shards = {}, report = [];
+for (const [name, domain, gdef] of brands) {
+  let n = 0, pages = 0, status = "ok", seen = 0;
+  try {
+    for (let p = 1; p <= MAX_PAGES; p++) {
+      const r = await fetch(`https://${domain}/products.json?limit=250&page=${p}`, { headers: { "user-agent": UA, accept: "application/json" }, redirect: "follow" });
+      if (!r.ok) { status = "HTTP " + r.status; break; }
+      const ct = r.headers.get("content-type") || "";
+      if (!ct.includes("json")) { status = "not json"; break; }
+      const j = await r.json(); const ps = j.products || []; pages++; seen += ps.length;
+      const host = new URL(r.url).host;
+      for (const x of ps) {
+        const vs = (x.variants || []).filter(v => v.available !== false);
+        if (!vs.length) continue;
+        const type = (x.product_type || "").toLowerCase(), tags = (Array.isArray(x.tags) ? x.tags : String(x.tags || "").split(",")).map(t => t.trim().toLowerCase());
+        const hay = (x.title + " " + type).toLowerCase();
+        if (NOT_APPAREL.test(hay)) continue;
+        const cat = (CAT.find(([re]) => re.test(hay)) || [])[1]; if (!cat) continue;
+        const img = x.images && x.images[0] && x.images[0].src; if (!img) continue;
+        const price = Math.min(...vs.map(v => parseFloat(v.price)).filter(v => !isNaN(v)));
+        const cmp = Math.max(0, ...vs.map(v => parseFloat(v.compare_at_price) || 0));
+        const colorOpt = (x.options || []).find(o => /colou?r/i.test(o.name));
+        const colors = colorOpt ? colorOpt.values.slice(0, 6).join(" ").toLowerCase() : "";
+        const kw = [type, colors, tags.filter(t => t.length < 24 && !/[:_]/.test(t)).slice(0, 8).join(" ")].join(" ").replace(/\s+/g, " ").trim().slice(0, 160);
+        (shards[cat] ||= []).push({ t: x.title.slice(0, 120), b: name, p: Math.round(price), s: cmp > price ? 1 : 0,
+          u: `https://${host}/products/${x.handle}`, i: img + (img.includes("?") ? "&" : "?") + "width=480", g: gender(hay + " " + tags.join(" "), gdef), k: kw });
+        n++;
+      }
+      if (ps.length < 250) break;
+      await sleep(1200);
+    }
+  } catch (e) { status = "error " + (e.cause?.code || e.message).toString().slice(0, 40); }
+  report.push({ name, domain, status, pages, seen, kept: n });
+  console.log(`${status.padEnd(14)} ${String(n).padStart(5)} kept / ${String(seen).padStart(5)} seen  ${name} (${domain})`);
+  await sleep(1200);
+}
+fs.mkdirSync(OUT, { recursive: true });
+let total = 0;
+for (const [cat, rows] of Object.entries(shards)) { fs.writeFileSync(`${OUT}/${cat}.json`, JSON.stringify(rows)); total += rows.length;
+  console.log(`shard ${cat}: ${rows.length} items, ${(fs.statSync(`${OUT}/${cat}.json`).size / 1e6).toFixed(2)} MB`); }
+fs.writeFileSync(`${OUT}/meta.json`, JSON.stringify({ updated: new Date().toISOString(), total, cats: Object.fromEntries(Object.entries(shards).map(([c, r]) => [c, r.length])), brands: report }, null, 1));
+console.log("TOTAL", total);
