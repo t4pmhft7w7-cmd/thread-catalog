@@ -751,7 +751,15 @@
   "leather": "leather|suede|faux leather|vegan leather",
   "color": "chartreuse|burgundy|wine|plum|purple|ochre|mustard|bottle green|emerald|cherry|oxblood|forest green",
   "hosiery": "tights|hosiery|stocking",
-  "tallboots": "over[- ]the[- ]knee|thigh[- ]high|knee[- ]high boot"
+  "tallboots": "over[- ]the[- ]knee|thigh[- ]high|knee[- ]high boot",
+  "msoft": "unstructured|unconstructed|soft blazer|pleated trouser|pleated pant|suit set",
+  "mretro": "track jacket|track pant|track top|nylon jacket|retro jersey|windbreaker",
+  "mleather": "leather jacket|suede jacket|leather bomber|suede bomber|leather trucker",
+  "mdenim": "baggy jean|loose jean|relaxed jean|wide[- ]leg jean|loose fit jean|carpenter jean",
+  "mknit": "chunky|cable[- ]knit|fair isle|shawl collar|fisherman|aran",
+  "mcoat": "overcoat|topcoat|chesterfield|trench|wool coat|car coat",
+  "mwork": "chore|carpenter|work jacket|overall|duck canvas|utility jacket|double knee",
+  "mcord": "corduroy|\\bcord\\b|\\bcords\\b"
  },
  "seasons": {
   "note": "Codes: w=winter f=fall p=spring s=summer. An item gets every season whose words it matches; items matching none are all-season.",
@@ -759,5 +767,25 @@
   "fall": "trench|leather jacket|suede|flannel|corduroy|cardigan|chore coat|shacket|overshirt|denim jacket|ankle boot|chelsea|knit|sweater|quarter[- ]zip|plaid|tartan|bomber|waxed|field jacket",
   "spring": "trench|windbreaker|anorak|rain|light jacket|floral|pastel|cardigan|denim jacket|midi|chino|loafer|ballet|mesh|cotton sweater",
   "summer": "linen|swim|bikini|one[- ]piece|boardshort|\\bshorts?\\b(?!\\s*-?sleeve)|tank|sandal|\\bslides?\\b|sundress|crochet|seersucker|sleeveless|\\bcami|tube top|espadrille|straw|sun hat|bucket hat|cover[- ]up|resort|gauze|eyelet"
+ },
+ "trends_gender": {
+  "note": "w = womenswear section, m = menswear, wm = both (mirrors TGEN in the app)",
+  "texture": "w",
+  "checks": "wm",
+  "ladylike": "w",
+  "gothic": "w",
+  "outerwear": "w",
+  "leather": "w",
+  "color": "w",
+  "hosiery": "w",
+  "tallboots": "w",
+  "msoft": "m",
+  "mretro": "m",
+  "mleather": "m",
+  "mdenim": "m",
+  "mknit": "m",
+  "mcoat": "m",
+  "mwork": "m",
+  "mcord": "m"
  }
 }
