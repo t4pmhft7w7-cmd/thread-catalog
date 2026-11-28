@@ -490,8 +490,8 @@
   "tallboots": "over[- ]the[- ]knee|thigh[- ]high|knee[- ]high boot"
  },
  "seasons": {
-  "note": "An item gets every season whose words it matches; items matching none are all-season.",
-  "winter": "wool|cashmere|puffer|\\bdown\\b|parka|sherpa|shearling|thermal|beanie|scarf|glove|mitten|flannel|corduroy|turtleneck|fair isle|cable[- ]knit|fleece|quilted|overcoat|snow|ski\\b|insulated|teddy|faux fur|heattech",
+  "note": "Codes: w=winter f=fall p=spring s=summer. An item gets every season whose words it matches; items matching none are all-season.",
+  "winter": "wool|cashmere|puffer|(?<!button[- ])\\bdown\\b|parka|sherpa|shearling|thermal|beanie|scarf|glove|mitten|flannel|corduroy|turtleneck|fair isle|cable[- ]knit|fleece|quilted|overcoat|snow|ski\\b|insulated|teddy|faux fur|heattech",
   "fall": "trench|leather jacket|suede|flannel|corduroy|cardigan|chore coat|shacket|overshirt|denim jacket|ankle boot|chelsea|knit|sweater|quarter[- ]zip|plaid|tartan|bomber|waxed|field jacket",
   "spring": "trench|windbreaker|anorak|rain|light jacket|floral|pastel|cardigan|denim jacket|midi|chino|loafer|ballet|mesh|cotton sweater",
   "summer": "linen|swim|bikini|one[- ]piece|boardshort|\\bshorts?\\b(?!\\s*-?sleeve)|tank|sandal|\\bslides?\\b|sundress|crochet|seersucker|sleeveless|\\bcami|tube top|espadrille|straw|sun hat|bucket hat|cover[- ]up|resort|gauze|eyelet"
