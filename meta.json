@@ -1,0 +1,1395 @@
+{
+ "updated": "2026-12-05T18:36:37.731Z",
+ "total": 113227,
+ "maxp": 15500,
+ "cats": {
+  "top-m": 17987,
+  "top-w": 23224,
+  "top-u": 2904,
+  "acc-m": 3189,
+  "acc-u": 3081,
+  "acc-w": 4212,
+  "outer-m": 4686,
+  "outer-w": 4309,
+  "outer-u": 605,
+  "bottom-m": 7157,
+  "bottom-w": 16023,
+  "bottom-u": 1264,
+  "shoes-m": 2760,
+  "shoes-u": 527,
+  "shoes-w": 6148,
+  "dress-w": 15124,
+  "dress-m": 12,
+  "dress-u": 15
+ },
+ "brands": [
+  {
+   "name": "Taylor Stitch",
+   "domain": "taylorstitch.com",
+   "status": "ok",
+   "pages": 16,
+   "seen": 3908,
+   "kept": 524
+  },
+  {
+   "name": "True Classic",
+   "domain": "trueclassictees.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 745,
+   "kept": 296
+  },
+  {
+   "name": "Gymshark",
+   "domain": "gymshark.com",
+   "status": "ok",
+   "pages": 40,
+   "seen": 10000,
+   "kept": 1997
+  },
+  {
+   "name": "Alo",
+   "domain": "aloyoga.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 998,
+   "kept": 819
+  },
+  {
+   "name": "The Row",
+   "domain": "therow.com",
+   "status": "ok",
+   "pages": 15,
+   "seen": 3517,
+   "kept": 1505
+  },
+  {
+   "name": "Represent",
+   "domain": "representclo.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1157,
+   "kept": 909
+  },
+  {
+   "name": "Lazy Oaf",
+   "domain": "lazyoaf.com",
+   "status": "ok",
+   "pages": 10,
+   "seen": 2398,
+   "kept": 199
+  },
+  {
+   "name": "Jaded London",
+   "domain": "jadedldn.com",
+   "status": "ok",
+   "pages": 8,
+   "seen": 1757,
+   "kept": 1124
+  },
+  {
+   "name": "French Connection",
+   "domain": "usa.frenchconnection.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 471,
+   "kept": 443
+  },
+  {
+   "name": "Steve Madden",
+   "domain": "stevemadden.com",
+   "status": "ok",
+   "pages": 10,
+   "seen": 2427,
+   "kept": 2086
+  },
+  {
+   "name": "Kotn",
+   "domain": "kotn.com",
+   "status": "ok",
+   "pages": 6,
+   "seen": 1345,
+   "kept": 774
+  },
+  {
+   "name": "Naadam",
+   "domain": "naadam.co",
+   "status": "ok",
+   "pages": 2,
+   "seen": 477,
+   "kept": 430
+  },
+  {
+   "name": "Jenni Kayne",
+   "domain": "jennikayne.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 249,
+   "kept": 90
+  },
+  {
+   "name": "Marine Layer",
+   "domain": "marinelayer.com",
+   "status": "ok",
+   "pages": 8,
+   "seen": 1809,
+   "kept": 1319
+  },
+  {
+   "name": "Outerknown",
+   "domain": "outerknown.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1070,
+   "kept": 582
+  },
+  {
+   "name": "Faherty",
+   "domain": "fahertybrand.com",
+   "status": "ok",
+   "pages": 12,
+   "seen": 2773,
+   "kept": 2207
+  },
+  {
+   "name": "Topo Designs",
+   "domain": "topodesigns.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 578,
+   "kept": 471
+  },
+  {
+   "name": "Cotopaxi",
+   "domain": "cotopaxi.com",
+   "status": "ok",
+   "pages": 6,
+   "seen": 1403,
+   "kept": 312
+  },
+  {
+   "name": "Mack Weldon",
+   "domain": "mackweldon.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 472,
+   "kept": 313
+  },
+  {
+   "name": "Girlfriend Collective",
+   "domain": "girlfriend.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 163,
+   "kept": 121
+  },
+  {
+   "name": "Outdoor Voices",
+   "domain": "outdoorvoices.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 466,
+   "kept": 423
+  },
+  {
+   "name": "Dôen",
+   "domain": "shopdoen.com",
+   "status": "ok",
+   "pages": 8,
+   "seen": 1991,
+   "kept": 1705
+  },
+  {
+   "name": "Christy Dawn",
+   "domain": "christydawn.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 508,
+   "kept": 237
+  },
+  {
+   "name": "Hill House Home",
+   "domain": "hillhousehome.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1006,
+   "kept": 508
+  },
+  {
+   "name": "LoveShackFancy",
+   "domain": "loveshackfancy.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1688,
+   "kept": 929
+  },
+  {
+   "name": "Selkie",
+   "domain": "selkiecollection.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 589,
+   "kept": 347
+  },
+  {
+   "name": "Chubbies",
+   "domain": "chubbiesshorts.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1535,
+   "kept": 13
+  },
+  {
+   "name": "Rowing Blazers",
+   "domain": "rowingblazers.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 708,
+   "kept": 582
+  },
+  {
+   "name": "Aimé Leon Dore",
+   "domain": "aimeleondore.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1127,
+   "kept": 0
+  },
+  {
+   "name": "The Frankie Shop",
+   "domain": "thefrankieshop.com",
+   "status": "ok",
+   "pages": 14,
+   "seen": 3456,
+   "kept": 2747
+  },
+  {
+   "name": "Sporty & Rich",
+   "domain": "sportyandrich.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1030,
+   "kept": 672
+  },
+  {
+   "name": "Noah",
+   "domain": "noahny.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 446,
+   "kept": 290
+  },
+  {
+   "name": "Kith",
+   "domain": "kith.com",
+   "status": "ok",
+   "pages": 40,
+   "seen": 10000,
+   "kept": 5904
+  },
+  {
+   "name": "Killstar",
+   "domain": "killstar.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 841,
+   "kept": 607
+  },
+  {
+   "name": "Everlane",
+   "domain": "everlane.com",
+   "status": "ok",
+   "pages": 32,
+   "seen": 7930,
+   "kept": 3168
+  },
+  {
+   "name": "Todd Snyder",
+   "domain": "toddsnyder.com",
+   "status": "ok",
+   "pages": 14,
+   "seen": 3473,
+   "kept": 1801
+  },
+  {
+   "name": "Madhappy",
+   "domain": "madhappy.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 867,
+   "kept": 38
+  },
+  {
+   "name": "Pangaia",
+   "domain": "pangaia.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 363,
+   "kept": 282
+  },
+  {
+   "name": "Oh Polly",
+   "domain": "ohpolly.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 249,
+   "kept": 193
+  },
+  {
+   "name": "Rouje",
+   "domain": "rouje.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 644,
+   "kept": 309
+  },
+  {
+   "name": "Faithfull the Brand",
+   "domain": "faithfullthebrand.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 867,
+   "kept": 762
+  },
+  {
+   "name": "Spell",
+   "domain": "spell.co",
+   "status": "ok",
+   "pages": 3,
+   "seen": 557,
+   "kept": 295
+  },
+  {
+   "name": "Agolde",
+   "domain": "agolde.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 642,
+   "kept": 618
+  },
+  {
+   "name": "Mother Denim",
+   "domain": "motherdenim.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1033,
+   "kept": 267
+  },
+  {
+   "name": "Frame",
+   "domain": "frame-store.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1713,
+   "kept": 985
+  },
+  {
+   "name": "Re/Done",
+   "domain": "shopredone.com",
+   "status": "ok",
+   "pages": 9,
+   "seen": 2028,
+   "kept": 1254
+  },
+  {
+   "name": "Staud",
+   "domain": "staud.clothing",
+   "status": "ok",
+   "pages": 8,
+   "seen": 1974,
+   "kept": 1614
+  },
+  {
+   "name": "Cult Gaia",
+   "domain": "cultgaia.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1698,
+   "kept": 1407
+  },
+  {
+   "name": "Set Active",
+   "domain": "setactive.co",
+   "status": "ok",
+   "pages": 4,
+   "seen": 843,
+   "kept": 610
+  },
+  {
+   "name": "Year of Ours",
+   "domain": "yearofours.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 339,
+   "kept": 297
+  },
+  {
+   "name": "Mate the Label",
+   "domain": "matethelabel.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 370,
+   "kept": 0
+  },
+  {
+   "name": "Paloma Wool",
+   "domain": "palomawool.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1189,
+   "kept": 860
+  },
+  {
+   "name": "Musier Paris",
+   "domain": "musier-paris.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 72,
+   "kept": 40
+  },
+  {
+   "name": "Rixo",
+   "domain": "rixo.co.uk",
+   "status": "ok",
+   "pages": 4,
+   "seen": 790,
+   "kept": 461
+  },
+  {
+   "name": "Nobody's Child",
+   "domain": "nobodyschild.com",
+   "status": "ok",
+   "pages": 16,
+   "seen": 3761,
+   "kept": 2820
+  },
+  {
+   "name": "Lisa Says Gah",
+   "domain": "lisasaysgah.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 300,
+   "kept": 238
+  },
+  {
+   "name": "Damson Madder",
+   "domain": "damsonmadder.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 368,
+   "kept": 282
+  },
+  {
+   "name": "With Jéan",
+   "domain": "withjean.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 326,
+   "kept": 278
+  },
+  {
+   "name": "Petal & Pup",
+   "domain": "petalandpup.com",
+   "status": "ok",
+   "pages": 23,
+   "seen": 5733,
+   "kept": 3086
+  },
+  {
+   "name": "Show Me Your Mumu",
+   "domain": "showmeyourmumu.com",
+   "status": "ok",
+   "pages": 14,
+   "seen": 3376,
+   "kept": 951
+  },
+  {
+   "name": "Summersalt",
+   "domain": "summersalt.com",
+   "status": "HTTP 401",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Andie Swim",
+   "domain": "andieswim.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 800,
+   "kept": 458
+  },
+  {
+   "name": "Princess Polly",
+   "domain": "us.princesspolly.com",
+   "status": "ok",
+   "pages": 40,
+   "seen": 10000,
+   "kept": 1835
+  },
+  {
+   "name": "Unbound Merino",
+   "domain": "unboundmerino.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 201,
+   "kept": 144
+  },
+  {
+   "name": "Ten Thousand",
+   "domain": "tenthousand.cc",
+   "status": "ok",
+   "pages": 1,
+   "seen": 95,
+   "kept": 78
+  },
+  {
+   "name": "Cuts Clothing",
+   "domain": "cutsclothing.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 528,
+   "kept": 393
+  },
+  {
+   "name": "Fear of God",
+   "domain": "fearofgod.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1054,
+   "kept": 829
+  },
+  {
+   "name": "Stüssy",
+   "domain": "stussy.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 970,
+   "kept": 17
+  },
+  {
+   "name": "Billionaire Boys Club",
+   "domain": "bbcicecream.com",
+   "status": "ok",
+   "pages": 8,
+   "seen": 1880,
+   "kept": 605
+  },
+  {
+   "name": "John Elliott",
+   "domain": "johnelliott.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 350,
+   "kept": 275
+  },
+  {
+   "name": "Reigning Champ",
+   "domain": "reigningchamp.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 656,
+   "kept": 601
+  },
+  {
+   "name": "Wax London",
+   "domain": "waxlondon.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 652,
+   "kept": 502
+  },
+  {
+   "name": "Percival",
+   "domain": "percivalclo.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 952,
+   "kept": 524
+  },
+  {
+   "name": "Howler Brothers",
+   "domain": "howlerbros.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 860,
+   "kept": 470
+  },
+  {
+   "name": "Public Rec",
+   "domain": "publicrec.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Ministry of Supply",
+   "domain": "ministryofsupply.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 91,
+   "kept": 80
+  },
+  {
+   "name": "Duer",
+   "domain": "shopduer.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 213,
+   "kept": 211
+  },
+  {
+   "name": "Thursday Boot Co.",
+   "domain": "thursdayboots.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1714,
+   "kept": 625
+  },
+  {
+   "name": "Koio",
+   "domain": "koio.co",
+   "status": "ok",
+   "pages": 1,
+   "seen": 113,
+   "kept": 102
+  },
+  {
+   "name": "Oliver Cabell",
+   "domain": "olivercabell.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 249,
+   "kept": 8
+  },
+  {
+   "name": "Nisolo",
+   "domain": "nisolo.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 144,
+   "kept": 116
+  },
+  {
+   "name": "Vessi",
+   "domain": "vessi.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 248,
+   "kept": 174
+  },
+  {
+   "name": "Kizik",
+   "domain": "kizik.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 233,
+   "kept": 26
+  },
+  {
+   "name": "Cuyana",
+   "domain": "cuyana.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 961,
+   "kept": 149
+  },
+  {
+   "name": "Mansur Gavriel",
+   "domain": "mansurgavriel.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 205,
+   "kept": 98
+  },
+  {
+   "name": "Dagne Dover",
+   "domain": "dagnedover.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 469,
+   "kept": 148
+  },
+  {
+   "name": "Johnnie-O",
+   "domain": "johnnie-o.com",
+   "status": "ok",
+   "pages": 40,
+   "seen": 10000,
+   "kept": 7708
+  },
+  {
+   "name": "Mott & Bow",
+   "domain": "mottandbow.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1602,
+   "kept": 1246
+  },
+  {
+   "name": "Sail to Sable",
+   "domain": "sailtosable.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 398,
+   "kept": 329
+  },
+  {
+   "name": "Frances Valentine",
+   "domain": "francesvalentine.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 596,
+   "kept": 415
+  },
+  {
+   "name": "Hatley",
+   "domain": "hatley.com",
+   "status": "ok",
+   "pages": 11,
+   "seen": 2622,
+   "kept": 885
+  },
+  {
+   "name": "Beginning Boutique",
+   "domain": "beginningboutique.com",
+   "status": "ok",
+   "pages": 12,
+   "seen": 2817,
+   "kept": 2
+  },
+  {
+   "name": "Tiger Mist",
+   "domain": "tigermist.com.au",
+   "status": "ok",
+   "pages": 9,
+   "seen": 2214,
+   "kept": 407
+  },
+  {
+   "name": "Dissh",
+   "domain": "dissh.com.au",
+   "status": "ok",
+   "pages": 10,
+   "seen": 2469,
+   "kept": 1387
+  },
+  {
+   "name": "Bec + Bridge",
+   "domain": "becandbridge.com.au",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1230,
+   "kept": 1116
+  },
+  {
+   "name": "Sir the Label",
+   "domain": "sirthelabel.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 616,
+   "kept": 518
+  },
+  {
+   "name": "Aje",
+   "domain": "ajeworld.com.au",
+   "status": "ok",
+   "pages": 21,
+   "seen": 5166,
+   "kept": 2373
+  },
+  {
+   "name": "Posse",
+   "domain": "posse.com.au",
+   "status": "HTTP 404",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "St. Agni",
+   "domain": "stagni.com",
+   "status": "HTTP 404",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Arnhem",
+   "domain": "arnhemclothing.com",
+   "status": "error ENOTFOUND",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Auguste the Label",
+   "domain": "augustethelabel.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 275,
+   "kept": 236
+  },
+  {
+   "name": "Charlie Holiday",
+   "domain": "charlieholiday.com",
+   "status": "not json",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Stine Goya",
+   "domain": "stinegoya.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 286,
+   "kept": 265
+  },
+  {
+   "name": "Lucy & Yak",
+   "domain": "lucyandyak.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 247,
+   "kept": 175
+  },
+  {
+   "name": "Sister Jane",
+   "domain": "sisterjane.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 706,
+   "kept": 663
+  },
+  {
+   "name": "Ghost London",
+   "domain": "ghost.co.uk",
+   "status": "HTTP 404",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Never Fully Dressed",
+   "domain": "neverfullydressed.co.uk",
+   "status": "ok",
+   "pages": 4,
+   "seen": 881,
+   "kept": 698
+  },
+  {
+   "name": "Kitri",
+   "domain": "kitristudio.com",
+   "status": "HTTP 402",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Good American",
+   "domain": "goodamerican.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 982,
+   "kept": 788
+  },
+  {
+   "name": "Meshki",
+   "domain": "meshki.us",
+   "status": "ok",
+   "pages": 11,
+   "seen": 2574,
+   "kept": 2381
+  },
+  {
+   "name": "Fashion Nova",
+   "domain": "fashionnova.com",
+   "status": "ok",
+   "pages": 40,
+   "seen": 10000,
+   "kept": 2
+  },
+  {
+   "name": "Pretty Lavish",
+   "domain": "prettylavish.co.uk",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1145,
+   "kept": 947
+  },
+  {
+   "name": "NIC+ZOE",
+   "domain": "nicandzoe.com",
+   "status": "ok",
+   "pages": 9,
+   "seen": 2168,
+   "kept": 872
+  },
+  {
+   "name": "Toad&Co",
+   "domain": "toadandco.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 912,
+   "kept": 776
+  },
+  {
+   "name": "Velvet by Graham & Spencer",
+   "domain": "velvet-tees.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1508,
+   "kept": 611
+  },
+  {
+   "name": "Lilly Pulitzer",
+   "domain": "lillypulitzer.com",
+   "status": "HTTP 403",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Peter Millar",
+   "domain": "petermillar.com",
+   "status": "not json",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Alex Mill",
+   "domain": "alexmill.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1041,
+   "kept": 820
+  },
+  {
+   "name": "Jungmaven",
+   "domain": "jungmaven.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 320,
+   "kept": 305
+  },
+  {
+   "name": "Drake's",
+   "domain": "drakes.com",
+   "status": "ok",
+   "pages": 9,
+   "seen": 2164,
+   "kept": 1298
+  },
+  {
+   "name": "Bode",
+   "domain": "bode.com",
+   "status": "ok",
+   "pages": 10,
+   "seen": 2373,
+   "kept": 2133
+  },
+  {
+   "name": "Wythe",
+   "domain": "wythenewyork.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 400,
+   "kept": 346
+  },
+  {
+   "name": "Corridor",
+   "domain": "corridornyc.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 564,
+   "kept": 266
+  },
+  {
+   "name": "Knickerbocker",
+   "domain": "knickerbocker.nyc",
+   "status": "ok",
+   "pages": 1,
+   "seen": 97,
+   "kept": 83
+  },
+  {
+   "name": "Oliver Spencer",
+   "domain": "oliverspencer.co.uk",
+   "status": "ok",
+   "pages": 3,
+   "seen": 520,
+   "kept": 414
+  },
+  {
+   "name": "Folk",
+   "domain": "folkclothing.com",
+   "status": "ok",
+   "pages": 6,
+   "seen": 1399,
+   "kept": 928
+  },
+  {
+   "name": "Universal Works",
+   "domain": "universalworks.co.uk",
+   "status": "ok",
+   "pages": 6,
+   "seen": 1470,
+   "kept": 1295
+  },
+  {
+   "name": "YMC",
+   "domain": "youmustcreate.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 484,
+   "kept": 394
+  },
+  {
+   "name": "Iron & Resin",
+   "domain": "ironandresin.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 677,
+   "kept": 321
+  },
+  {
+   "name": "Outlier",
+   "domain": "outlier.nyc",
+   "status": "HTTP 404",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Birddogs",
+   "domain": "birddogs.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 291,
+   "kept": 237
+  },
+  {
+   "name": "Psycho Bunny",
+   "domain": "psychobunny.com",
+   "status": "ok",
+   "pages": 6,
+   "seen": 1310,
+   "kept": 13
+  },
+  {
+   "name": "Brixton",
+   "domain": "brixton.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1018,
+   "kept": 763
+  },
+  {
+   "name": "Obey",
+   "domain": "obeyclothing.com",
+   "status": "ok",
+   "pages": 9,
+   "seen": 2102,
+   "kept": 488
+  },
+  {
+   "name": "HUF",
+   "domain": "hufworldwide.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 699,
+   "kept": 576
+  },
+  {
+   "name": "Diamond Supply Co.",
+   "domain": "diamondsupplyco.com",
+   "status": "HTTP 404",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "RIPNDIP",
+   "domain": "ripndipclothing.com",
+   "status": "ok",
+   "pages": 10,
+   "seen": 2298,
+   "kept": 414
+  },
+  {
+   "name": "Primitive",
+   "domain": "primitiveskate.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1665,
+   "kept": 476
+  },
+  {
+   "name": "Aries",
+   "domain": "ariesarise.com",
+   "status": "ok",
+   "pages": 8,
+   "seen": 1892,
+   "kept": 597
+  },
+  {
+   "name": "Pleasures",
+   "domain": "pleasuresnow.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 253,
+   "kept": 208
+  },
+  {
+   "name": "Alphalete",
+   "domain": "alphaleteathletics.com",
+   "status": "HTTP 403",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Buffbunny",
+   "domain": "buffbunny.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1087,
+   "kept": 1017
+  },
+  {
+   "name": "NVGTN",
+   "domain": "nvgtn.com",
+   "status": "ok",
+   "pages": 6,
+   "seen": 1255,
+   "kept": 722
+  },
+  {
+   "name": "Oner Active",
+   "domain": "oneractive.com",
+   "status": "ok",
+   "pages": 17,
+   "seen": 4190,
+   "kept": 1928
+  },
+  {
+   "name": "Beyond Yoga",
+   "domain": "beyondyoga.com",
+   "status": "ok",
+   "pages": 9,
+   "seen": 2100,
+   "kept": 1893
+  },
+  {
+   "name": "Splits59",
+   "domain": "splits59.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 765,
+   "kept": 539
+  },
+  {
+   "name": "Varley",
+   "domain": "varley.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 884,
+   "kept": 708
+  },
+  {
+   "name": "Alala",
+   "domain": "alalastyle.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "P.E Nation",
+   "domain": "penation.com",
+   "status": "error ENOTFOUND",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Tracksmith",
+   "domain": "tracksmith.com",
+   "status": "HTTP 404",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Bandit Running",
+   "domain": "banditrunning.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 498,
+   "kept": 287
+  },
+  {
+   "name": "District Vision",
+   "domain": "districtvision.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 616,
+   "kept": 366
+  },
+  {
+   "name": "Ciele",
+   "domain": "cieleathletics.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 579,
+   "kept": 175
+  },
+  {
+   "name": "rabbit",
+   "domain": "runinrabbit.com",
+   "status": "ok",
+   "pages": 3,
+   "seen": 544,
+   "kept": 388
+  },
+  {
+   "name": "Janji",
+   "domain": "janji.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 111,
+   "kept": 85
+  },
+  {
+   "name": "Oiselle",
+   "domain": "oiselle.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 148,
+   "kept": 92
+  },
+  {
+   "name": "Rothy's",
+   "domain": "rothys.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 752,
+   "kept": 243
+  },
+  {
+   "name": "Birdies",
+   "domain": "birdies.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 205,
+   "kept": 97
+  },
+  {
+   "name": "Sarah Flint",
+   "domain": "sarahflint.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 389,
+   "kept": 311
+  },
+  {
+   "name": "Margaux",
+   "domain": "margauxny.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 294,
+   "kept": 19
+  },
+  {
+   "name": "Loeffler Randall",
+   "domain": "loefflerrandall.com",
+   "status": "ok",
+   "pages": 5,
+   "seen": 1075,
+   "kept": 887
+  },
+  {
+   "name": "Dolce Vita",
+   "domain": "dolcevita.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 974,
+   "kept": 679
+  },
+  {
+   "name": "Larroudé",
+   "domain": "larroude.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 249,
+   "kept": 187
+  },
+  {
+   "name": "Greats",
+   "domain": "greats.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 97,
+   "kept": 52
+  },
+  {
+   "name": "Taft",
+   "domain": "taftclothing.com",
+   "status": "ok",
+   "pages": 2,
+   "seen": 253,
+   "kept": 195
+  },
+  {
+   "name": "Tecovas",
+   "domain": "tecovas.com",
+   "status": "ok",
+   "pages": 6,
+   "seen": 1447,
+   "kept": 499
+  },
+  {
+   "name": "Lack of Color",
+   "domain": "lackofcolor.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 110,
+   "kept": 14
+  },
+  {
+   "name": "Herschel",
+   "domain": "herschel.com",
+   "status": "ok",
+   "pages": 1,
+   "seen": 246,
+   "kept": 113
+  },
+  {
+   "name": "Bellroy",
+   "domain": "bellroy.com",
+   "status": "HTTP 404",
+   "pages": 0,
+   "seen": 0,
+   "kept": 0
+  },
+  {
+   "name": "Stance",
+   "domain": "stance.com",
+   "status": "ok",
+   "pages": 7,
+   "seen": 1570,
+   "kept": 839
+  },
+  {
+   "name": "Jeffrey Campbell",
+   "domain": "jeffreycampbellshoes.com",
+   "status": "ok",
+   "pages": 4,
+   "seen": 979,
+   "kept": 848
+  }
+ ]
+}
