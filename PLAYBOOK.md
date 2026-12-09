@@ -37,3 +37,18 @@ Log of refreshes:
   lookups cached in `data/gender-cache.json` and re-read per brand about weekly (bump RULES_V in build.mjs to force).
   Store tags only give a garment type on whole-tag matches. Result: unisex 8.8k → 5.7k (mostly truly unisex brands);
   1,020 men's search results checked with no women's items.
+
+## Outfit profile (Outfits tab, `FORMULAS` in walkin/index.html)
+Researched stylist formulas per occasion × gender (everyday, work, date, weekend, cozy). Each formula has
+a dressiness level `f` (0 lounge … 3 polished), optional seasons `se`, and slots with exact garment types.
+Rules every look must pass:
+- One piece per slot: a dress, or a top + bottom; always shoes; optional layer/accessory.
+- Gender-pure: clothes and shoes only from that gender's lines (unisex allowed for bags, hats, belts, scarves).
+- Colour: neutral base, at most one accent colour; at most one pattern; no denim on denim.
+- Polished looks (f 3) skip streetwear/athletic pieces; smart looks (f ≥ 2) skip graphic/slogan tops.
+- Winter adds a coat or puffer layer (coat for dressier looks); summer drops optional layers.
+- Generic "shoes" only count in smart slots when the name says derby/oxford/loafer/monk etc.
+- Non-wearables (laces, shoe trees, inserts, cleaners, socks, underwear) never enter a look.
+Monthly refresh: re-run the live test (both genders × all occasions, build + "Show 10 more"): every formula
+should appear, 0 broken looks, 0 wrong-gender pieces. `window.OFAIL` on the live page counts which slot
+blocks a formula (formula > slot (pool size)); add formulas or widen slot filters where a pool is tiny.
