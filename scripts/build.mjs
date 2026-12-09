@@ -41,7 +41,8 @@ async function genderFromCollections(domain) {
   // Prefer the main "shop all men's / women's" sections; gift, holiday, test and edit pages often mix genders.
   const rank = c => { const h = c.handle.toLowerCase(); return (/(^|-)(all|shop|clothing|collection|apparel)(-|$)|^(wo)?m[ae]ns?$|^(wo)?m[ae]n$/.test(h) ? 3 : 0)
     - (/gift|black-friday|cyber|holiday|test|dev-|archive|edit|plus|bundle|stocking|except/.test(h) ? 4 : 0); };
-  const pick = g => cols.filter(c => { const t = (c.handle + " " + c.title).toLowerCase(); if (KID.test(t)) return false;
+  const NEG = /(excluding|exclude|except|without|non|not|no|minus)[- ](wo)?m[ae]n'?s?\b/;   // "shop-all-excluding-mens" is not a men's section
+  const pick = g => cols.filter(c => { const t = (c.handle + " " + c.title).toLowerCase(); if (KID.test(t) || NEG.test(t)) return false;
     return g === "w" ? isW(t) && !isM(t) : isM(t) && !isW(t); })
     .sort((a, b) => rank(b) - rank(a) || (b.products_count || 0) - (a.products_count || 0)).slice(0, 4);
   const map = new Map(); let pages = 0; const used = { w: [], m: [] };
@@ -66,7 +67,7 @@ const hasWord = t => /[a-z]{3,}/i.test(t.replace(/\b[a-z]*\d[a-z\d]*\b/gi, " "))
 const CACHE_URL = "https://raw.githubusercontent.com/t4pmhft7w7-cmd/thread-catalog/data/gender-cache.json";
 let cache = {}; try { const r = await fetch(CACHE_URL); if (r.ok) cache = await r.json(); } catch (e) {}
 const day = Math.floor(Date.now() / 864e5), hsh = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-const newCache = {};
+const newCache = {}, RULES_V = 2;   // bump when the section-picking rules change, so every brand is re-read
 const shards = {}, report = [], seenImg = new Set(), seenTitle = new Map();
 for (const [name, domain, gdef, hints] of brands) {
   let n = 0, pages = 0, status = "ok", seen = 0, dup = 0, gsrc = "";
@@ -86,9 +87,9 @@ for (const [name, domain, gdef, hints] of brands) {
     let gmap = null;
     const mixed = raw.length && (gdef === "u" || raw.some(({ x }) => { const g = side(((x.tags || []) + " " + x.handle + " " + x.title).toLowerCase()); return g && g !== gdef; }));
     if (mixed) {
-      const c = cache[domain], fresh = c && (day - c.day < 8) && (day + hsh(domain)) % 7 !== 0;
+      const c = cache[domain], fresh = c && c.v === RULES_V && (day - c.day < 8) && (day + hsh(domain)) % 7 !== 0;
       if (fresh) { gmap = new Map(Object.entries(c.map)); newCache[domain] = c; gsrc = `collections (cached ${day - c.day}d) ${gmap.size} products`; }
-      else try { const g = await genderFromCollections(domain); gmap = g.map; newCache[domain] = { day, map: Object.fromEntries(g.map) };
+      else try { const g = await genderFromCollections(domain); gmap = g.map; newCache[domain] = { v: RULES_V, day, map: Object.fromEntries(g.map) };
         gsrc = `collections w:[${g.used.w.join(",")}] m:[${g.used.m.join(",")}] ${g.map.size} products, ${g.pages} pages`; } catch (e) { gsrc = "collections failed"; if (c) newCache[domain] = c; }
     }
     for (const { x, host } of raw) {
