@@ -29,7 +29,7 @@ export const TYPES = [
   ["sweatshirt", /sweatshirt|crewneck sweat|\bcrew sweat|half[- ]zip|quarter[- ]zip|1\/4 zip|\bsweat ?top\b|track jacket/],
   ["sweater", /sweater vest|knit vest|sweater|cardigan|jumper|\bknit\b|knitted|turtleneck|mock ?neck|pullover|cashmere crew|merino crew|\bcrewneck\b|\bv-neck\b(?!.*tee)/],
   ["polo", /\bpolos?\b/],
-  ["tee", /t-?shirt|short ?sleeve|long ?sleeve|\btees?\b|tshirt|\bringer\b|\bbaby tee\b/],
+  ["tee", /t[- ]?shirt|short ?sleeve|long ?sleeve|\btees?\b|tshirt|\bringer\b|\bbaby tee\b/],
   ["shirt", /shirt|blouse|button[- ]?(down|up)|\boxford\b|flannel|overshirt|camp collar/],
   ["bodysuit", /bodysuit|\bbody\b(?= ?(in|-|$))/],
   ["tank", /\btank\b|\bcami\b|camisole|bralette|\bbra\b|sports bra|tube top|crop top|halter|\bvest\b|singlet/],
