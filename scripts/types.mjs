@@ -11,7 +11,7 @@ export const TYPES = [
   ["flats", /\bflats?\b|loafer|ballet flat|ballerina|mary jane|moccasin|\bderby\b|oxford shoe|slip[- ]on|boat shoe|slipper/],
   ["shoes", /\bshoes?\b|footwear/],
   ["swim", /bikini|swimsuit|one[- ]piece|swim (top|bottom|brief)|swimwear|rash guard|tankini/],
-  ["underwear", /boxer|\bbriefs?\b|underwear|\bthong\b|\bundershirt\b|bra(lette)? and brief/],
+  ["underwear", /boxer shorts?|boxer briefs?|boxer|\bbriefs?\b|underwear|\bthong\b|\bundershirt\b|bra(lette)? and brief/],
   ["robe", /\brobe\b|dressing gown|pajama|pyjama|sleep ?(shirt|set|short|pant)|nightgown|nightie|lounge set/],
   ["jumpsuit", /jumpsuit|romper|playsuit|overalls?\b|coverall|boiler ?suit|onesie|unitard|all[- ]?in[- ]?one/],
   ["dress", /\bdress(es)?\b(?!\s*(shirt|pant|trouser|shoe|boot|sock|belt|coat))|\bgown\b|sundress|shirtdress|kaftan|caftan|\bslip\b(?![- ]?on)/],

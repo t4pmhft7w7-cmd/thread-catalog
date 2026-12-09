@@ -31,3 +31,9 @@ Log of refreshes:
   New exact garment type `ty` per item (`scripts/types.mjs`: last garment word in the name wins; colour text after
   " - " ignored; store product type before title words). Category now comes from the type. Size-split duplicate
   listings and code-only titles are dropped. App search matches types exactly (see TYPE_WORDS in the app).
+- 2026-12-09 — follow-ups: explicit title labels (WMNS / Men's) beat store sections; products in both a men's and a
+  women's section fall back to other clues (then the brand default) instead of becoming unisex; section names that
+  exclude a gender ("shop-all-excluding-mens") are skipped; main sections ranked by plain short names + size; section
+  lookups cached in `data/gender-cache.json` and re-read per brand about weekly (bump RULES_V in build.mjs to force).
+  Store tags only give a garment type on whole-tag matches. Result: unisex 8.8k → 5.7k (mostly truly unisex brands);
+  1,020 men's search results checked with no women's items.
