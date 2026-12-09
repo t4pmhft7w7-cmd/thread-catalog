@@ -25,3 +25,9 @@ Log of refreshes:
 - 2026-11-28 — first version. 39 brands, ~32.5k items after exclusions. Age = brand prior ± keyword shifts
   (±3 each, capped ±5) ± price (−2 under $40, +2 $300–600, +3 over $600). Photo review fixed: kids/tween items,
   bedding, "short sleeve" read as shorts, "fleece short" read as outerwear, women's "vest" tops.
+- 2026-12-08 — gender + type overhaul after user reports (men's results showing women's items; "jeans" finding
+  nothing; "shirts" showing pants). Builder now reads each mixed/unisex brand's own Men's/Women's collections
+  (`/collections.json` → biggest gendered collections → product handles); store sections beat every other signal.
+  New exact garment type `ty` per item (`scripts/types.mjs`: last garment word in the name wins; colour text after
+  " - " ignored; store product type before title words). Category now comes from the type. Size-split duplicate
+  listings and code-only titles are dropped. App search matches types exactly (see TYPE_WORDS in the app).
