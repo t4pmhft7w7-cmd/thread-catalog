@@ -6,18 +6,20 @@ import { garmentType, TYPE_CAT } from "./types.mjs";
 const OUT = process.argv[2] || "out";
 const brands = JSON.parse(fs.readFileSync(new URL("../brands.json", import.meta.url)));
 const UA = "ThreadCatalogBot/1.0 (+https://janijesenovec.com; once-daily product index)";
-const MAX_PAGES = 40, MAX_GENDER_PAGES = 80, sleep = ms => new Promise(r => setTimeout(r, ms));
+const MAX_PAGES = 40, MAX_GENDER_PAGES = 60, sleep = ms => new Promise(r => setTimeout(r, ms));
 const NOT_APPAREL = /gift ?card|gift certificate|e-?gift|candle|mug|towel|bedding|sheet set|pillow|blanket|sticker|book\b|poster|insurance|shipping|donation|sample|swatch|fragrance|perfume|lotion|soap|skincare|candles?|home|decor|dog|pet|kids?\b|baby|toddler|boys?\b|girls?\b/i;
 
 // ---- gender -------------------------------------------------------------------------------------------------
-// Priority: the store's own Men's / Women's sections (collections) > the garment itself > words in the title,
-// type or URL > store tags > the brand's default. A product in both a men's and a women's section is unisex.
+// Priority: an explicit label in the title ("WMNS", "Men's") > the store's own Men's / Women's sections
+// (collections) > the garment itself > words in the type or URL > store tags > the brand's default.
+// A product found in both a men's and a women's section gives no collection signal (gift and sale pages mix them).
 const WOMEN_ONLY = /bikini|bralette|\bbra\b|thigh[- ]high|over[- ]the[- ]knee|stiletto|kitten heel|slingback|mary jane|camisole|\bcami\b|\bskirt|\bskort|\bdress(es)?\b(?!\s*(shirt|pant|trouser|shoe|boot|sock|belt|coat))|bodysuit|corset|bustier|halter|tights|\bheels?\b|\bpumps?\b|maternity|romper|playsuit/;
-const side = txt => { const w = /wom[ae]n|ladies|female|\bw-apparel|\bw-footwear|\bher\b/.test(txt);
+const side = txt => { const w = /wom[ae]n|ladies|female|\bwmns\b|\bw-apparel|\bw-footwear|\bher\b/.test(txt);
   const m = /men'?s?\b|\bmen|\bmale\b|\bm-apparel|\bhis\b/.test(txt.replace(/wom[ae]n'?s?|female/g, " "));
   return w && !m ? "w" : m && !w ? "m" : ""; };
-function gender(hay, tags, handle, d, fromCollections) {
-  if (fromCollections) return fromCollections;
+function gender(title, hay, tags, handle, d, fromCollections) {
+  const t = side(title.toLowerCase()); if (t) return t;
+  if (fromCollections === "w" || fromCollections === "m") return fromCollections;
   if (WOMEN_ONLY.test(hay)) return "w";
   return side(hay + " " + handle) || side(tags.toLowerCase()) || d;
 }
@@ -36,9 +38,12 @@ async function genderFromCollections(domain) {
     const j = await getJSON(`https://${domain}/collections.json?limit=250&page=${p}`); await sleep(1200);
     if (!j || !j.collections) break; cols.push(...j.collections); if (j.collections.length < 250) break;
   }
+  // Prefer the main "shop all men's / women's" sections; gift, holiday, test and edit pages often mix genders.
+  const rank = c => { const h = c.handle.toLowerCase(); return (/(^|-)(all|shop|clothing|collection|apparel)(-|$)|^(wo)?m[ae]ns?$|^(wo)?m[ae]n$/.test(h) ? 3 : 0)
+    - (/gift|black-friday|cyber|holiday|test|dev-|archive|edit|plus|bundle|stocking|except/.test(h) ? 4 : 0); };
   const pick = g => cols.filter(c => { const t = (c.handle + " " + c.title).toLowerCase(); if (KID.test(t)) return false;
     return g === "w" ? isW(t) && !isM(t) : isM(t) && !isW(t); })
-    .sort((a, b) => (b.products_count || 0) - (a.products_count || 0)).slice(0, 4);
+    .sort((a, b) => rank(b) - rank(a) || (b.products_count || 0) - (a.products_count || 0)).slice(0, 4);
   const map = new Map(); let pages = 0; const used = { w: [], m: [] };
   for (const g of ["w", "m"]) for (const c of pick(g)) {
     used[g].push(c.handle);
@@ -56,7 +61,13 @@ async function genderFromCollections(domain) {
 const SIZE_TAIL = /\s*[,\-–(\/]\s*(xxs|xs|s|m|l|xl|xxl|xxxl|[0-9]x|[0-9]{1,2}(\.5)?|one size|os|small|medium|large)\)?\s*$/i;
 const hasWord = t => /[a-z]{3,}/i.test(t.replace(/\b[a-z]*\d[a-z\d]*\b/gi, " "));   // "No. 24LVRWNJ1124" has no real word
 
-const shards = {}, report = [], seenKey = new Set();
+// Section lookups are slow (hundreds of requests), so they are cached in the data branch and refreshed for each
+// brand about once a week, spread across the days of the week.
+const CACHE_URL = "https://raw.githubusercontent.com/t4pmhft7w7-cmd/thread-catalog/data/gender-cache.json";
+let cache = {}; try { const r = await fetch(CACHE_URL); if (r.ok) cache = await r.json(); } catch (e) {}
+const day = Math.floor(Date.now() / 864e5), hsh = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const newCache = {};
+const shards = {}, report = [], seenImg = new Set(), seenTitle = new Map();
 for (const [name, domain, gdef, hints] of brands) {
   let n = 0, pages = 0, status = "ok", seen = 0, dup = 0, gsrc = "";
   const raw = [];
@@ -75,8 +86,10 @@ for (const [name, domain, gdef, hints] of brands) {
     let gmap = null;
     const mixed = raw.length && (gdef === "u" || raw.some(({ x }) => { const g = side(((x.tags || []) + " " + x.handle + " " + x.title).toLowerCase()); return g && g !== gdef; }));
     if (mixed) {
-      try { const g = await genderFromCollections(domain); gmap = g.map;
-        gsrc = `collections w:[${g.used.w.join(",")}] m:[${g.used.m.join(",")}] ${g.map.size} products, ${g.pages} pages`; } catch (e) { gsrc = "collections failed"; }
+      const c = cache[domain], fresh = c && (day - c.day < 8) && (day + hsh(domain)) % 7 !== 0;
+      if (fresh) { gmap = new Map(Object.entries(c.map)); newCache[domain] = c; gsrc = `collections (cached ${day - c.day}d) ${gmap.size} products`; }
+      else try { const g = await genderFromCollections(domain); gmap = g.map; newCache[domain] = { day, map: Object.fromEntries(g.map) };
+        gsrc = `collections w:[${g.used.w.join(",")}] m:[${g.used.m.join(",")}] ${g.map.size} products, ${g.pages} pages`; } catch (e) { gsrc = "collections failed"; if (c) newCache[domain] = c; }
     }
     for (const { x, host } of raw) {
       const vs = (x.variants || []).filter(v => v.available !== false);
@@ -88,16 +101,18 @@ for (const [name, domain, gdef, hints] of brands) {
       const cat = TYPE_CAT[ty];
       const img = x.images && x.images[0] && x.images[0].src; if (!img) continue;
       const price = Math.min(...vs.map(v => parseFloat(v.price)).filter(v => !isNaN(v)));
-      // Some stores list every size (or an identical colourway) as its own product: keep one.
-      const key = name + "|" + title.replace(SIZE_TAIL, "").toLowerCase() + "|" + Math.round(price);
-      if (seenKey.has(key)) { dup++; continue; } seenKey.add(key);
+      // Some stores list every size as its own product (same photo): keep one. Colourways listed separately under
+      // one name: keep up to 3, so colour choice survives without a wall of near-identical cards.
+      const imgKey = img.split("?")[0], tkey = name + "|" + title.replace(SIZE_TAIL, "").toLowerCase();
+      if (seenImg.has(imgKey) || (seenTitle.get(tkey) || 0) >= 3) { dup++; continue; }
+      seenImg.add(imgKey); seenTitle.set(tkey, (seenTitle.get(tkey) || 0) + 1);
       const cmp = Math.max(0, ...vs.map(v => parseFloat(v.compare_at_price) || 0));
       const colorOpt = (x.options || []).find(o => /colou?r/i.test(o.name));
       const colors = colorOpt ? colorOpt.values.slice(0, 6).join(" ").toLowerCase() : "";
       const kw = [type, colors, tags.filter(t => t.length < 24 && !/[:_]/.test(t)).slice(0, 8).join(" ")].join(" ").replace(/\s+/g, " ").trim().slice(0, 160);
       const row = { t: title.slice(0, 120), b: name, p: Math.round(price), s: cmp > price ? 1 : 0, ty,
         u: `https://${host}/products/${x.handle}`, i: img + (img.includes("?") ? "&" : "?") + "width=480",
-        g: gender(hay, tags.join(" "), x.handle, gdef, gmap && gmap.get(x.handle)), k: kw };
+        g: gender(title, hay, tags.join(" "), x.handle, gdef, gmap && gmap.get(x.handle)), k: kw };
       Object.assign(row, tag(row, hay + " " + kw, hints));
       (shards[cat] ||= []).push(row); n++;
     }
@@ -114,6 +129,7 @@ for (const [cat, rows] of Object.entries(shards)) for (const r of rows) (files[`
 for (const [name, rows] of Object.entries(files)) { fs.writeFileSync(`${OUT}/${name}.json`, JSON.stringify(rows)); total += rows.length;
   console.log(`shard ${name}: ${rows.length} items, ${(fs.statSync(`${OUT}/${name}.json`).size / 1e6).toFixed(2)} MB`); }
 const all = Object.values(shards).flat(), cnt = k => all.reduce((m, r) => (m[r[k]] = (m[r[k]] || 0) + 1, m), {});
+fs.writeFileSync(`${OUT}/gender-cache.json`, JSON.stringify(newCache));
 fs.writeFileSync(`${OUT}/meta.json`, JSON.stringify({ updated: new Date().toISOString(), total, maxp: Math.max(...all.map(r => r.p || 0)),
   genders: cnt("g"), types: cnt("ty"), cats: Object.fromEntries(Object.entries(files).map(([c, r]) => [c, r.length])), brands: report }, null, 1));
 console.log("TOTAL", total, JSON.stringify(cnt("g")));
