@@ -39,8 +39,11 @@ async function genderFromCollections(domain) {
     if (!j || !j.collections) break; cols.push(...j.collections); if (j.collections.length < 250) break;
   }
   // Prefer the main "shop all men's / women's" sections; gift, holiday, test and edit pages often mix genders.
-  const rank = c => { const h = c.handle.toLowerCase(); return (/(^|-)(all|shop|clothing|collection|apparel)(-|$)|^(wo)?m[ae]ns?$|^(wo)?m[ae]n$/.test(h) ? 3 : 0)
-    - (/gift|black-friday|cyber|holiday|test|dev-|archive|edit|plus|bundle|stocking|except/.test(h) ? 4 : 0); };
+  // Main sections have short, plain names ("womens", "shop-all-mens", "mens-clothing") and many products.
+  const rank = c => { const h = c.handle.toLowerCase(), parts = h.split("-").length;
+    return (/^(shop-)?(all-)?(wo)?m[ae]n'?s?(-(all|clothing|apparel|shop-all|all-products|products|collection))?$|^(all|shop-all)-(wo)?m[ae]ns?(-(clothing|products|apparel))?$/.test(h) ? 5 : 0)
+      - (/gift|black-friday|cyber|holiday|test|dev-|archive|edit|plus|bundle|stocking|except|sample|collab|x-/.test(h) ? 4 : 0)
+      - parts * 0.5 + Math.log10((c.products_count || 0) + 1); };
   const NEG = /(excluding|exclude|except|without|non|not|no|minus)[- ](wo)?m[ae]n'?s?\b/;   // "shop-all-excluding-mens" is not a men's section
   const pick = g => cols.filter(c => { const t = (c.handle + " " + c.title).toLowerCase(); if (KID.test(t) || NEG.test(t)) return false;
     return g === "w" ? isW(t) && !isM(t) : isM(t) && !isW(t); })
