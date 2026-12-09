@@ -58,7 +58,15 @@ function find(s) {
     while ((m = re.exec(s))) { const e = m.index + m[0].length; if (e > end) { end = e; best = ty; } if (!m[0].length) re.lastIndex++; } }
   return best;
 }
+// Store tags are only trusted when a whole tag names a garment ("jeans", "womens-dresses"), never a fragment
+// (a pen tagged "chino-variant-oos" is not trousers).
+const TAG_TYPE = { jeans: "jeans", denim: "jeans", pants: "pants", trousers: "pants", shorts: "shorts", skirts: "skirt", skirt: "skirt",
+  dresses: "dress", dress: "dress", tops: "top", tees: "tee", "t-shirts": "tee", tshirts: "tee", shirts: "shirt", sweaters: "sweater",
+  knitwear: "sweater", hoodies: "hoodie", sweatshirts: "sweatshirt", jackets: "jacket", coats: "coat", outerwear: "jacket",
+  boots: "boots", sneakers: "sneakers", sandals: "sandals", heels: "heels", flats: "flats", bags: "bag", hats: "hat", socks: "socks" };
+const fromTags = tags => { for (const t of tags || []) { const k = String(t).toLowerCase().replace(/^(mens|womens|men|women)[- ]/, "");
+  if (TAG_TYPE[k]) return TAG_TYPE[k]; } return ""; };
 export function garmentType(title, productType, tags) {
   const head = (title || "").split(/\s+[-–|\/~]+\s+|\s+--\s+|\s*\(/)[0];   // name before " - colour", " / variant", "~ …", "(…"
-  return find(head) || find(productType) || find(title) || find((tags || []).join(" "));
+  return find(head) || find(productType) || find(title) || fromTags(tags);
 }
